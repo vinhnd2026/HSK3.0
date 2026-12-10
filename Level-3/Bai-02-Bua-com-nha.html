@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HSK 3.0 — Level 3 · Bài 2: Bữa cơm nhà</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f1ea; color: #22252b; line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 12px 14px 50px; }
+h1 { font-size: 22px; margin: 10px 0 4px; }
+.sub { color: #6b7280; font-size: 14px; margin-bottom: 14px; }
+.progress-bar { position: sticky; top: 0; z-index: 30; background: rgba(244,241,234,0.96); backdrop-filter: blur(4px); padding: 8px 0; border-bottom: 1px solid #e2ddd2; display: flex; justify-content: space-between; align-items: center; font-size: 13px; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+.progress-track { flex: 1; min-width: 80px; height: 8px; background: #e2ddd2; border-radius: 4px; margin: 0 6px; overflow: hidden; }
+.progress-fill { height: 100%; background: #16a34a; width: 0%; transition: width 0.3s ease; }
+.card { background: #fff; border-radius: 14px; padding: 18px 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card h2 { font-size: 18px; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #f4f1ea; padding-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+.badge { font-size: 12px; font-weight: 600; background: #eef2ff; color: #3730a3; padding: 3px 8px; border-radius: 6px; }
+.badge-new { background: #dcfce7; color: #14532d; }
+.stage-head { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 14px; margin: 18px 0 6px; font-weight: 700; font-size: 16px; }
+.word-card { border-top: 1px dashed #e5e0d5; padding-top: 14px; margin-top: 14px; }
+.word-card:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+.word-head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.word-info { flex: 1; }
+.big { font-size: 36px; line-height: 1.15; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.meta { color: #4b5563; font-size: 14.5px; margin-top: 4px; }
+.word-meaning { font-size: 15px; color: #1e293b; margin: 4px 0 8px; }
+.stroke-box { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: none; }
+.stroke { width: 140px; height: 140px; border-radius: 10px; border: 2px solid #d6d1c4; background-color: #fff; background-image: linear-gradient(to right, transparent 49.5%, #e5e0d5 49.5%, #e5e0d5 50.5%, transparent 50.5%), linear-gradient(to bottom, transparent 49.5%, #e5e0d5 49.5%, #e5e0d5 50.5%, transparent 50.5%); touch-action: none; user-select: none; cursor: crosshair; }
+.stroke.quiz-active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+.stroke-controls { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.btn-sm { font-size: 12px; padding: 5px 9px; border-radius: 6px; border: 1px solid #d1d5db; background: #f9fafb; cursor: pointer; color: #374151; font-weight: 600; }
+.btn-sm:hover { background: #f3f4f6; }
+.btn-sm.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+.btn-sm.learned { background: #16a34a; color: #fff; border-color: #16a34a; }
+.quiz-status { font-size: 12px; color: #2563eb; min-height: 18px; font-weight: 600; text-align: center; }
+.tts-btn { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; font-size: 14px; padding: 3px 8px; vertical-align: middle; }
+.tts-btn:hover { background: #e5e7eb; }
+.sentence-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 12px; margin-top: 6px; }
+.sentence-zh { font-size: 18px; font-weight: 600; }
+.sentence-sub { font-size: 14px; color: #475569; margin-top: 4px; }
+.q-item { margin: 10px 0; padding: 10px 12px; background: #faf8f5; border-radius: 8px; }
+.hint { color: #6b7280; font-size: 13px; }
+.btn-primary { padding: 6px 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.btn-primary:hover { background: #1d4ed8; }
+.feedback { font-size: 13px; font-weight: 600; margin-left: 4px; }
+.ok { color: #15803d; } .err { color: #b91c1c; }
+.mc-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+@media (max-width: 520px) { .mc-options { grid-template-columns: 1fr; } }
+.mc-btn { text-align: left; padding: 8px 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; cursor: pointer; font-size: 14.5px; }
+.mc-btn:hover { background: #f1f5f9; }
+.mc-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+.mc-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+.reveal { display: none; margin-top: 8px; font-size: 16px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 6px 10px; }
+.match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.match-col { display: flex; flex-direction: column; gap: 8px; }
+.match-card { padding: 10px 12px; background: #faf8f5; border: 2px solid #e2e8f0; border-radius: 8px; cursor: pointer; text-align: center; font-weight: 600; font-size: 15px; user-select: none; }
+.match-card.selected { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+.match-card.matched { border-color: #16a34a; background: #dcfce7; color: #15803d; cursor: default; opacity: 0.65; }
+.match-card.wrong-flash { border-color: #dc2626; background: #fee2e2; }
+.cloze-passage { font-size: 16.5px; line-height: 2.1; background: #faf8f5; padding: 14px; border-radius: 10px; }
+.cloze-select { font-size: 15px; padding: 3px 6px; border: 1px solid #94a3b8; border-radius: 6px; background: #fff; font-weight: 600; color: #1e293b; }
+.reading-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.reading-zh { font-size: 17.5px; line-height: 2.15; font-weight: 500; color: #1e293b; }
+.reading-zh ruby rt, .dlg-zh ruby rt { font-size: 0.52em; color: #2563eb; font-weight: 400; }
+.hide-ruby rt { display: none; }
+.hide-ruby { line-height: 1.95 !important; }
+.dlg-line { padding: 8px 10px; border: 1px solid #e5e7eb; border-radius: 8px; margin-bottom: 8px; background: #fff; }
+.dlg-sp { display: inline-block; padding: 2px 9px; border-radius: 12px; color: #fff; font-weight: 700; font-size: 13px; margin-right: 8px; vertical-align: middle; }
+.dlg-sp.ming { background: #2563eb; } .dlg-sp.hong { background: #db2777; }
+.dlg-zh { font-size: 17px; line-height: 1.9; }
+.dlg-vi { color: #64748b; font-size: 14px; margin: 2px 0 0 30px; }
+.dlg-vi.hidden, .read-vi.hidden { display: none; }
+.read-vi { color: #475569; font-size: 14px; margin-top: 6px; line-height: 1.65; }
+.gram-intro { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 12px 14px; margin: 10px 0; line-height: 1.7; }
+.gram-ex { margin: 8px 0; font-size: 16px; line-height: 1.9; }
+.scramble-box { margin: 12px 0; padding: 12px; background: #faf8f5; border-radius: 10px; }
+.word-bank, .answer-zone { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; padding: 8px; border-radius: 8px; margin-top: 6px; align-items: center; }
+.word-bank { background: #eef2f6; }
+.answer-zone { background: #fff; border: 1px dashed #94a3b8; }
+.tile { padding: 5px 12px; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.05); user-select: none; }
+.tile:hover { background: #f1f5f9; }
+.flash-scene { perspective: 900px; margin: 10px 0; position: relative; }
+.flash-card { position: relative; width: 100%; height: 190px; cursor: pointer; transform-style: preserve-3d; transition: transform 0.55s; }
+.flash-card.flipped { transform: rotateY(180deg); }
+.flash-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 14px; padding: 14px; text-align: center; }
+.flash-front { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #93c5fd; }
+.flash-back { background: linear-gradient(135deg, #ecfdf5, #d1fae5); border: 2px solid #6ee7b7; transform: rotateY(180deg); }
+.flash-hanzi { font-size: 2.4rem; font-weight: 800; color: #1e3a8a; line-height: 1.15; }
+.flash-meaning { font-size: 1.35rem; font-weight: 700; color: #065f46; line-height: 1.3; }
+.flash-sub { font-size: 1rem; color: #475569; }
+.flash-Controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.flash-count { font-weight: 700; color: #334155; }
+.note { background: #fefce8; border: 1px solid #fde68a; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.65; }
+.footer { color: #6b7280; font-size: 14px; text-align: center; margin-top: 24px; }
+summary { cursor: pointer; font-weight: 700; }
+img, svg { max-width: 100%; }
+@media (max-width: 640px) {
+  .wrap { padding: 10px 10px 40px; }
+  h1 { font-size: 19px; }
+  .card { padding: 14px 13px; margin: 12px 0; border-radius: 12px; }
+  .card h2 { font-size: 16px; flex-wrap: wrap; gap: 6px; }
+  .word-head { flex-direction: column; }
+  .stroke-box { align-self: center; }
+  .big { font-size: 34px; }
+  .cloze-passage { font-size: 15.5px; }
+  .reading-zh { font-size: 16.5px; }
+  .sentence-zh { font-size: 17px; }
+  .progress-bar { font-size: 12px; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="progress-bar">
+<span>🎯 Tiến độ:</span>
+<div class="progress-track"><div class="progress-fill" id="prog-fill"></div></div>
+<b id="prog-text">0 / 63</b>
+<button class="btn-sm active" id="mute-toggle-btn" onclick="toggleMute()" title="Tắt/bật âm thanh">🔊</button>
+<button class="btn-sm" onclick="resetAll()" title="Xoá tiến độ làm lại">↺</button>
+</div>
+<h1>📚 HSK 3.0 — Level 3 · Bài 2: Bữa cơm nhà</h1>
+<div class="sub">Bài dài theo chủ đề · 50 từ mới cấp 3 · Chủ đề: ăn uống · Học dở hôm nay, mai mở lại học tiếp — tiến độ lưu trên trình duyệt này.</div>
+<div class="note">🔊 <b>Âm thanh tạm bằng giọng trình duyệt</b> (Web Speech API): bấm 🔊 ở từng từ, từng câu để nghe. Bản này chưa phải giọng ElevenLabs — sẽ thay bằng giọng ElevenLabs (Tiểu Minh Evan Zhao / Tiểu Hồng Yu-Ting) khi có credit. · Từ vựng, ngữ pháp theo syllabus HSK 3.0 chính thức (chinesetest.cn, qua repo profesorm/hsk30, CC BY 4.0). Từ mới cấp 3 lấy từ file từ vựng của syllabus; nghĩa tiếng Việt và câu ví dụ do em soạn.</div>
+
+<div class="card" id="flash-wrap">
+<h2>🃏 Học từ — Flashcard 50 từ mới <span class="badge">lưu tiến độ trên trình duyệt</span></h2>
+<div class="sub">Chạm giữa thẻ để lật · “Đã nhớ” sẽ đánh dấu từ đó là đã học (đồng bộ với nút “Đã học” ở từng từ bên dưới) · Học dở thì đóng trang, mai mở lại vẫn tiếp tục được.</div>
+<div class="flash-scene"><div class="flash-card" id="flash-card" onclick="flashFlip()">
+<div class="flash-face flash-front" id="flash-front"></div>
+<div class="flash-face flash-back" id="flash-back"></div>
+</div></div>
+<div class="flash-Controls">
+<button class="btn-sm" onclick="flashPrev()">⬅ Trước</button>
+<button class="btn-primary" onclick="flashFlip()">🔄 Lật thẻ</button>
+<button class="btn-sm" onclick="flashNext()">Tiếp ➡</button>
+<button class="btn-sm" onclick="flashKnown()">✓ Đã nhớ từ này</button>
+<span class="flash-count" id="flash-count"></span>
+</div></div>
+<div class="card"><h2>📖 Từ mới — Chặng 1 — Món ăn, đồ ăn, đồ uống <span class="badge">13 từ</span></h2>
+<div class="word-card" id="w0">
+  <div class="word-head"><div class="word-info">
+    <div class="big">鸡 <button class="tts-btn" onclick="speak("鸡")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>jī</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>gà (thịt gà)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天我们吃鸡。 <button class="tts-btn" onclick="speak("今天我们吃鸡。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān wǒ men chī jī — Hôm nay chúng ta ăn thịt gà.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-0" onclick="toggleLearn(0)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-0"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(0, 0, this)">鸡</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(0, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(0, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-0">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w1">
+  <div class="word-head"><div class="word-info">
+    <div class="big">牛 <button class="tts-btn" onclick="speak("牛")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>niú</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>bò (thịt bò)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我不吃牛，只吃鸡。 <button class="tts-btn" onclick="speak("我不吃牛，只吃鸡。")">🔊</button></div>
+      <div class="sentence-sub">wǒ bù chī niú zhǐ chī jī — Tôi không ăn thịt bò, chỉ ăn thịt gà.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-1" onclick="toggleLearn(1)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-1"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(1, 0, this)">牛</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(1, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(1, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-1">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w2">
+  <div class="word-head"><div class="word-info">
+    <div class="big">蛋糕 <button class="tts-btn" onclick="speak("蛋糕")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>dàngāo</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>bánh ngọt</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天是妈妈的生日，我们吃蛋糕。 <button class="tts-btn" onclick="speak("今天是妈妈的生日，我们吃蛋糕。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān shì mā ma de shēng rì wǒ men chī dàn gāo — Hôm nay là sinh nhật mẹ, chúng ta ăn bánh ngọt.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-2" onclick="toggleLearn(2)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-2"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(2, 0, this)">蛋</button><button class="btn-sm" onclick="setStrokeChar(2, 1, this)">糕</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(2, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(2, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-2">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w3">
+  <div class="word-head"><div class="word-info">
+    <div class="big">方便面 <button class="tts-btn" onclick="speak("方便面")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>fāngbiànmiàn</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>mì ăn liền</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天很忙，我吃方便面。 <button class="tts-btn" onclick="speak("今天很忙，我吃方便面。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān hěn máng wǒ chī fāng biàn miàn — Hôm nay rất bận, tôi ăn mì ăn liền.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-3" onclick="toggleLearn(3)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-3"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(3, 0, this)">方</button><button class="btn-sm" onclick="setStrokeChar(3, 1, this)">便</button><button class="btn-sm" onclick="setStrokeChar(3, 2, this)">面</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(3, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(3, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-3">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w4">
+  <div class="word-head"><div class="word-info">
+    <div class="big">香蕉 <button class="tts-btn" onclick="speak("香蕉")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>xiāngjiāo</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>chuối</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我喜欢吃香蕉。 <button class="tts-btn" onclick="speak("我喜欢吃香蕉。")">🔊</button></div>
+      <div class="sentence-sub">wǒ xǐ huān chī xiāng jiāo — Tôi thích ăn chuối.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-4" onclick="toggleLearn(4)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-4"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(4, 0, this)">香</button><button class="btn-sm" onclick="setStrokeChar(4, 1, this)">蕉</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(4, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(4, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-4">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w5">
+  <div class="word-head"><div class="word-info">
+    <div class="big">西瓜 <button class="tts-btn" onclick="speak("西瓜")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>xīguā</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>dưa hấu</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">夏天吃西瓜很好。 <button class="tts-btn" onclick="speak("夏天吃西瓜很好。")">🔊</button></div>
+      <div class="sentence-sub">xià tiān chī xī guā hěn hǎo — Mùa hè ăn dưa hấu rất tốt.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-5" onclick="toggleLearn(5)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-5"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(5, 0, this)">西</button><button class="btn-sm" onclick="setStrokeChar(5, 1, this)">瓜</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(5, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(5, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-5">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w6">
+  <div class="word-head"><div class="word-info">
+    <div class="big">冰激凌 <button class="tts-btn" onclick="speak("冰激凌")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>bīngjīlíng</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>kem</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">夏天我喜欢吃冰激凌。 <button class="tts-btn" onclick="speak("夏天我喜欢吃冰激凌。")">🔊</button></div>
+      <div class="sentence-sub">xià tiān wǒ xǐ huān chī bīng jī líng — Mùa hè tôi thích ăn kem.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-6" onclick="toggleLearn(6)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-6"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(6, 0, this)">冰</button><button class="btn-sm" onclick="setStrokeChar(6, 1, this)">激</button><button class="btn-sm" onclick="setStrokeChar(6, 2, this)">凌</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(6, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(6, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-6">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w7">
+  <div class="word-head"><div class="word-info">
+    <div class="big">糖 <button class="tts-btn" onclick="speak("糖")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>táng</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đường, kẹo</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">茶里不要放糖。 <button class="tts-btn" onclick="speak("茶里不要放糖。")">🔊</button></div>
+      <div class="sentence-sub">chá lǐ bú yào fàng táng — Trong trà đừng cho đường.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-7" onclick="toggleLearn(7)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-7"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(7, 0, this)">糖</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(7, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(7, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-7">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w8">
+  <div class="word-head"><div class="word-info">
+    <div class="big">酒 <button class="tts-btn" onclick="speak("酒")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>jiǔ</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>rượu</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">爸爸不喝酒。 <button class="tts-btn" onclick="speak("爸爸不喝酒。")">🔊</button></div>
+      <div class="sentence-sub">bà ba bù hē jiǔ — Bố không uống rượu.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-8" onclick="toggleLearn(8)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-8"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(8, 0, this)">酒</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(8, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(8, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-8">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w9">
+  <div class="word-head"><div class="word-info">
+    <div class="big">啤酒 <button class="tts-btn" onclick="speak("啤酒")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>píjiǔ</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>bia</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">夏天喝啤酒很好。 <button class="tts-btn" onclick="speak("夏天喝啤酒很好。")">🔊</button></div>
+      <div class="sentence-sub">xià tiān hē píjiǔ hěn hǎo — Mùa hè uống bia rất ngon.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-9" onclick="toggleLearn(9)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-9"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(9, 0, this)">啤</button><button class="btn-sm" onclick="setStrokeChar(9, 1, this)">酒</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(9, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(9, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-9">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w10">
+  <div class="word-head"><div class="word-info">
+    <div class="big">矿泉水 <button class="tts-btn" onclick="speak("矿泉水")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>kuàngquánshuǐ</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>nước khoáng</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请给我一瓶矿泉水。 <button class="tts-btn" onclick="speak("请给我一瓶矿泉水。")">🔊</button></div>
+      <div class="sentence-sub">qǐng gěi wǒ yí píng kuàng quán shuǐ — Cho tôi một chai nước khoáng.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-10" onclick="toggleLearn(10)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-10"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(10, 0, this)">矿</button><button class="btn-sm" onclick="setStrokeChar(10, 1, this)">泉</button><button class="btn-sm" onclick="setStrokeChar(10, 2, this)">水</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(10, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(10, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-10">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w11">
+  <div class="word-head"><div class="word-info">
+    <div class="big">饮料 <button class="tts-btn" onclick="speak("饮料")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>yǐnliào</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đồ uống</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">你想喝什么饮料？ <button class="tts-btn" onclick="speak("你想喝什么饮料？")">🔊</button></div>
+      <div class="sentence-sub">nǐ xiǎng hē shén me yǐn liào — Bạn muốn uống đồ uống gì?</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-11" onclick="toggleLearn(11)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-11"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(11, 0, this)">饮</button><button class="btn-sm" onclick="setStrokeChar(11, 1, this)">料</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(11, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(11, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-11">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w12">
+  <div class="word-head"><div class="word-info">
+    <div class="big">冰 <button class="tts-btn" onclick="speak("冰")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>bīng</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đá, băng (đá trong đồ uống)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">夏天喝饮料要加冰。 <button class="tts-btn" onclick="speak("夏天喝饮料要加冰。")">🔊</button></div>
+      <div class="sentence-sub">xià tiān hē yǐn liào yào jiā bīng — Mùa hè uống đồ uống phải thêm đá.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-12" onclick="toggleLearn(12)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-12"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(12, 0, this)">冰</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(12, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(12, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-12">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div></div><div class="card"><h2>📖 Từ mới — Chặng 2 — Dụng cụ và việc ở bàn ăn <span class="badge">12 từ</span></h2>
+<div class="word-card" id="w13">
+  <div class="word-head"><div class="word-info">
+    <div class="big">筷子 <button class="tts-btn" onclick="speak("筷子")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>kuàizi</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đũa</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">中国人用筷子吃饭。 <button class="tts-btn" onclick="speak("中国人用筷子吃饭。")">🔊</button></div>
+      <div class="sentence-sub">zhōng guó rén yòng kuài zi chī fàn — Người Trung Quốc dùng đũa ăn cơm.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-13" onclick="toggleLearn(13)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-13"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(13, 0, this)">筷</button><button class="btn-sm" onclick="setStrokeChar(13, 1, this)">子</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(13, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(13, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-13">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w14">
+  <div class="word-head"><div class="word-info">
+    <div class="big">碗 <button class="tts-btn" onclick="speak("碗")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>wǎn</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>bát</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请给我一个碗。 <button class="tts-btn" onclick="speak("请给我一个碗。")">🔊</button></div>
+      <div class="sentence-sub">qǐng gěi wǒ yí gè wǎn — Cho tôi một cái bát.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-14" onclick="toggleLearn(14)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-14"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(14, 0, this)">碗</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(14, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(14, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-14">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w15">
+  <div class="word-head"><div class="word-info">
+    <div class="big">盘子 <button class="tts-btn" onclick="speak("盘子")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>pánzi</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đĩa</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请把盘子放在桌子上。 <button class="tts-btn" onclick="speak("请把盘子放在桌子上。")">🔊</button></div>
+      <div class="sentence-sub">qǐng bǎ pán zi fàng zài zhuō zi shàng — Hãy đặt đĩa lên bàn.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-15" onclick="toggleLearn(15)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-15"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(15, 0, this)">盘</button><button class="btn-sm" onclick="setStrokeChar(15, 1, this)">子</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(15, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(15, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-15">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w16">
+  <div class="word-head"><div class="word-info">
+    <div class="big">勺子 <button class="tts-btn" onclick="speak("勺子")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>sháozi</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>thìa, muỗng</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请给我一个勺子。 <button class="tts-btn" onclick="speak("请给我一个勺子。")">🔊</button></div>
+      <div class="sentence-sub">qǐng gěi wǒ yí gè sháo zi — Cho tôi một cái thìa.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-16" onclick="toggleLearn(16)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-16"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(16, 0, this)">勺</button><button class="btn-sm" onclick="setStrokeChar(16, 1, this)">子</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(16, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(16, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-16">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w17">
+  <div class="word-head"><div class="word-info">
+    <div class="big">瓶子 <button class="tts-btn" onclick="speak("瓶子")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>píngzi</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>chai, lọ</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">这个瓶子里有矿泉水。 <button class="tts-btn" onclick="speak("这个瓶子里有矿泉水。")">🔊</button></div>
+      <div class="sentence-sub">zhè ge píng zi lǐ yǒu kuàng quán shuǐ — Trong chai này có nước khoáng.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-17" onclick="toggleLearn(17)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-17"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(17, 0, this)">瓶</button><button class="btn-sm" onclick="setStrokeChar(17, 1, this)">子</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(17, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(17, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-17">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w18">
+  <div class="word-head"><div class="word-info">
+    <div class="big">菜单 <button class="tts-btn" onclick="speak("菜单")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>càidān</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>thực đơn</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请给我看一下菜单。 <button class="tts-btn" onclick="speak("请给我看一下菜单。")">🔊</button></div>
+      <div class="sentence-sub">qǐng gěi wǒ kàn yí xià cài dān — Cho tôi xem thực đơn một chút.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-18" onclick="toggleLearn(18)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-18"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(18, 0, this)">菜</button><button class="btn-sm" onclick="setStrokeChar(18, 1, this)">单</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(18, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(18, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-18">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w19">
+  <div class="word-head"><div class="word-info">
+    <div class="big">冰箱 <button class="tts-btn" onclick="speak("冰箱")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>bīngxiāng</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>tủ lạnh</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">冰箱里有西瓜和啤酒。 <button class="tts-btn" onclick="speak("冰箱里有西瓜和啤酒。")">🔊</button></div>
+      <div class="sentence-sub">bīng xiāng lǐ yǒu xī guā hé píjiǔ — Trong tủ lạnh có dưa hấu và bia.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-19" onclick="toggleLearn(19)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-19"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(19, 0, this)">冰</button><button class="btn-sm" onclick="setStrokeChar(19, 1, this)">箱</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(19, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(19, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-19">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w20">
+  <div class="word-head"><div class="word-info">
+    <div class="big">电 <button class="tts-btn" onclick="speak("电")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>diàn</b> · Từ loại: <b>Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>điện (bếp điện, nấu ăn bằng điện)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我们家用电做饭。 <button class="tts-btn" onclick="speak("我们家用电做饭。")">🔊</button></div>
+      <div class="sentence-sub">wǒ men jiā yòng diàn zuò fàn — Nhà tôi nấu cơm bằng điện.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-20" onclick="toggleLearn(20)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-20"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(20, 0, this)">电</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(20, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(20, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-20">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w21">
+  <div class="word-head"><div class="word-info">
+    <div class="big">放 <button class="tts-btn" onclick="speak("放")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>fàng</b> · Từ loại: <b>Động từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đặt, để (đặt đồ ăn lên bàn)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请把菜放在桌子上。 <button class="tts-btn" onclick="speak("请把菜放在桌子上。")">🔊</button></div>
+      <div class="sentence-sub">qǐng bǎ cài fàng zài zhuō zi shàng — Hãy đặt món ăn lên bàn.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-21" onclick="toggleLearn(21)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-21"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(21, 0, this)">放</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(21, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(21, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-21">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w22">
+  <div class="word-head"><div class="word-info">
+    <div class="big">加 <button class="tts-btn" onclick="speak("加")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>jiā</b> · Từ loại: <b>Động từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>thêm (thêm món ăn, thêm đồ)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">请加一点儿糖。 <button class="tts-btn" onclick="speak("请加一点儿糖。")">🔊</button></div>
+      <div class="sentence-sub">qǐng jiā yí diǎnr táng — Cho thêm một ít đường.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-22" onclick="toggleLearn(22)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-22"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(22, 0, this)">加</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(22, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(22, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-22">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w23">
+  <div class="word-head"><div class="word-info">
+    <div class="big">打扫 <button class="tts-btn" onclick="speak("打扫")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>dǎsǎo</b> · Từ loại: <b>Động từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>quét dọn (dọn bàn ăn, dọn bếp)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">每天我都打扫厨房。 <button class="tts-btn" onclick="speak("每天我都打扫厨房。")">🔊</button></div>
+      <div class="sentence-sub">měi tiān wǒ dōu dǎ sǎo chú fáng — Ngày nào tôi cũng dọn bếp.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-23" onclick="toggleLearn(23)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-23"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(23, 0, this)">打</button><button class="btn-sm" onclick="setStrokeChar(23, 1, this)">扫</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(23, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(23, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-23">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w24">
+  <div class="word-head"><div class="word-info">
+    <div class="big">干净 <button class="tts-btn" onclick="speak("干净")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>gānjìng</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>sạch sẽ</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">这个饭店很干净。 <button class="tts-btn" onclick="speak("这个饭店很干净。")">🔊</button></div>
+      <div class="sentence-sub">zhè ge fàn diàn hěn gān jìng — Nhà hàng này rất sạch sẽ.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-24" onclick="toggleLearn(24)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-24"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(24, 0, this)">干</button><button class="btn-sm" onclick="setStrokeChar(24, 1, this)">净</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(24, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(24, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-24">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div></div><div class="card"><h2>📖 Từ mới — Chặng 3 — Cảm nhận khi ăn <span class="badge">12 từ</span></h2>
+<div class="word-card" id="w25">
+  <div class="word-head"><div class="word-info">
+    <div class="big">饿 <button class="tts-btn" onclick="speak("饿")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>è</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đói</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我很饿，想吃饭。 <button class="tts-btn" onclick="speak("我很饿，想吃饭。")">🔊</button></div>
+      <div class="sentence-sub">wǒ hěn è xiǎng chī fàn — Tôi rất đói, muốn ăn cơm.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-25" onclick="toggleLearn(25)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-25"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(25, 0, this)">饿</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(25, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(25, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-25">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w26">
+  <div class="word-head"><div class="word-info">
+    <div class="big">饱 <button class="tts-btn" onclick="speak("饱")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>bǎo</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>no (ăn no)</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我吃饱了，谢谢！ <button class="tts-btn" onclick="speak("我吃饱了，谢谢！")">🔊</button></div>
+      <div class="sentence-sub">wǒ chī bǎo le xiè xie — Tôi ăn no rồi, cảm ơn!</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-26" onclick="toggleLearn(26)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-26"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(26, 0, this)">饱</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(26, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(26, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-26">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w27">
+  <div class="word-head"><div class="word-info">
+    <div class="big">渴 <button class="tts-btn" onclick="speak("渴")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>kě</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>khát</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我很渴，想喝水。 <button class="tts-btn" onclick="speak("我很渴，想喝水。")">🔊</button></div>
+      <div class="sentence-sub">wǒ hěn kě xiǎng hē shuǐ — Tôi rất khát, muốn uống nước.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-27" onclick="toggleLearn(27)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-27"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(27, 0, this)">渴</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(27, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(27, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-27">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w28">
+  <div class="word-head"><div class="word-info">
+    <div class="big">甜 <button class="tts-btn" onclick="speak("甜")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>tián</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>ngọt</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">这个西瓜很甜。 <button class="tts-btn" onclick="speak("这个西瓜很甜。")">🔊</button></div>
+      <div class="sentence-sub">zhè ge xī guā hěn tián — Quả dưa hấu này rất ngọt.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-28" onclick="toggleLearn(28)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-28"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(28, 0, this)">甜</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(28, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(28, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-28">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w29">
+  <div class="word-head"><div class="word-info">
+    <div class="big">新鲜 <button class="tts-btn" onclick="speak("新鲜")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>xīnxiān</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>tươi mới</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天的菜很新鲜。 <button class="tts-btn" onclick="speak("今天的菜很新鲜。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān de cài hěn xīn xiān — Thức ăn hôm nay rất tươi.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-29" onclick="toggleLearn(29)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-29"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(29, 0, this)">新</button><button class="btn-sm" onclick="setStrokeChar(29, 1, this)">鲜</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(29, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(29, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-29">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w30">
+  <div class="word-head"><div class="word-info">
+    <div class="big">特别 <button class="tts-btn" onclick="speak("特别")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>tèbié</b> · Từ loại: <b>Tính từ / Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đặc biệt</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天的菜特别好吃。 <button class="tts-btn" onclick="speak("今天的菜特别好吃。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān de cài tè bié hǎo chī — Món hôm nay đặc biệt ngon.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-30" onclick="toggleLearn(30)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-30"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(30, 0, this)">特</button><button class="btn-sm" onclick="setStrokeChar(30, 1, this)">别</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(30, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(30, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-30">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w31">
+  <div class="word-head"><div class="word-info">
+    <div class="big">挺 <button class="tts-btn" onclick="speak("挺")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>tǐng</b> · Từ loại: <b>Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>khá, rất</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">这家饭店挺干净的。 <button class="tts-btn" onclick="speak("这家饭店挺干净的。")">🔊</button></div>
+      <div class="sentence-sub">zhè jiā fàn diàn tǐng gān jìng de — Nhà hàng này khá sạch sẽ.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-31" onclick="toggleLearn(31)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-31"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(31, 0, this)">挺</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(31, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(31, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-31">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w32">
+  <div class="word-head"><div class="word-info">
+    <div class="big">尝 <button class="tts-btn" onclick="speak("尝")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>cháng</b> · Từ loại: <b>Động từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>nếm</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">你尝一尝这个菜，好吃吗？ <button class="tts-btn" onclick="speak("你尝一尝这个菜，好吃吗？")">🔊</button></div>
+      <div class="sentence-sub">nǐ cháng yí cháng zhè ge cài hǎo chī ma — Bạn nếm thử món này xem, ngon không?</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-32" onclick="toggleLearn(32)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-32"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(32, 0, this)">尝</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(32, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(32, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-32">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w33">
+  <div class="word-head"><div class="word-info">
+    <div class="big">好像 <button class="tts-btn" onclick="speak("好像")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>hǎoxiàng</b> · Từ loại: <b>Động từ / Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>dường như</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">好像有人来了。 <button class="tts-btn" onclick="speak("好像有人来了。")">🔊</button></div>
+      <div class="sentence-sub">hǎo xiàng yǒu rén lái le — Hình như có người đến.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-33" onclick="toggleLearn(33)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-33"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(33, 0, this)">好</button><button class="btn-sm" onclick="setStrokeChar(33, 1, this)">像</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(33, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(33, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-33">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w34">
+  <div class="word-head"><div class="word-info">
+    <div class="big">怎样 <button class="tts-btn" onclick="speak("怎样")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>zěnyàng</b> · Từ loại: <b>Đại từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>thế nào</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">这个菜怎么样？ <button class="tts-btn" onclick="speak("这个菜怎么样？")">🔊</button></div>
+      <div class="sentence-sub">zhè ge cài zěn me yàng — Món này thế nào?</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-34" onclick="toggleLearn(34)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-34"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(34, 0, this)">怎</button><button class="btn-sm" onclick="setStrokeChar(34, 1, this)">样</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(34, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(34, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-34">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w35">
+  <div class="word-head"><div class="word-info">
+    <div class="big">一般 <button class="tts-btn" onclick="speak("一般")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>yìbān</b> · Từ loại: <b>Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>thông thường, bình thường</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我一般六点吃饭。 <button class="tts-btn" onclick="speak("我一般六点吃饭。")">🔊</button></div>
+      <div class="sentence-sub">wǒ yí bān liù diǎn chī fàn — Tôi thường ăn cơm lúc sáu giờ.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-35" onclick="toggleLearn(35)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-35"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(35, 0, this)">一</button><button class="btn-sm" onclick="setStrokeChar(35, 1, this)">般</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(35, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(35, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-35">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w36">
+  <div class="word-head"><div class="word-info">
+    <div class="big">其实 <button class="tts-btn" onclick="speak("其实")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>qíshí</b> · Từ loại: <b>Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>thực ra</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">其实我不饿。 <button class="tts-btn" onclick="speak("其实我不饿。")">🔊</button></div>
+      <div class="sentence-sub">qí shí wǒ bù è — Thực ra tôi không đói.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-36" onclick="toggleLearn(36)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-36"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(36, 0, this)">其</button><button class="btn-sm" onclick="setStrokeChar(36, 1, this)">实</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(36, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(36, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-36">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div></div><div class="card"><h2>📖 Từ mới — Chặng 4 — Gọi món, mời khách, hỏi đáp <span class="badge">13 từ</span></h2>
+<div class="word-card" id="w37">
+  <div class="word-head"><div class="word-info">
+    <div class="big">请客 <button class="tts-btn" onclick="speak("请客")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>qǐngkè</b> · Từ loại: <b>Động từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>mời cơm</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天我请客，你别客气。 <button class="tts-btn" onclick="speak("今天我请客，你别客气。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān wǒ qǐng kè nǐ bié kè qi — Hôm nay tôi mời, bạn đừng khách sáo.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-37" onclick="toggleLearn(37)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-37"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(37, 0, this)">请</button><button class="btn-sm" onclick="setStrokeChar(37, 1, this)">客</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(37, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(37, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-37">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w38">
+  <div class="word-head"><div class="word-info">
+    <div class="big">外卖 <button class="tts-btn" onclick="speak("外卖")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>wàimài</b> · Từ loại: <b>Động từ / Danh từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>đồ ăn mang về</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天我们不吃外卖。 <button class="tts-btn" onclick="speak("今天我们不吃外卖。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān wǒ men bù chī wài mài — Hôm nay chúng ta không ăn đồ mang về.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-38" onclick="toggleLearn(38)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-38"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(38, 0, this)">外</button><button class="btn-sm" onclick="setStrokeChar(38, 1, this)">卖</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(38, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(38, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-38">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w39">
+  <div class="word-head"><div class="word-info">
+    <div class="big">先 <button class="tts-btn" onclick="speak("先")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>xiān</b> · Từ loại: <b>Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>trước tiên</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">你先吃，我后吃。 <button class="tts-btn" onclick="speak("你先吃，我后吃。")">🔊</button></div>
+      <div class="sentence-sub">nǐ xiān chī wǒ hòu chī — Bạn ăn trước, tôi ăn sau.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-39" onclick="toggleLearn(39)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-39"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(39, 0, this)">先</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(39, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(39, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-39">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w40">
+  <div class="word-head"><div class="word-info">
+    <div class="big">然后 <button class="tts-btn" onclick="speak("然后")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>ránhòu</b> · Từ loại: <b>Liên từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>sau đó</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">先买菜，然后回家做饭。 <button class="tts-btn" onclick="speak("先买菜，然后回家做饭。")">🔊</button></div>
+      <div class="sentence-sub">xiān mǎi cài rán hòu huí jiā zuò fàn — Mua thức ăn trước, rồi về nhà nấu cơm.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-40" onclick="toggleLearn(40)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-40"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(40, 0, this)">然</button><button class="btn-sm" onclick="setStrokeChar(40, 1, this)">后</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(40, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(40, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-40">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w41">
+  <div class="word-head"><div class="word-info">
+    <div class="big">如果 <button class="tts-btn" onclick="speak("如果")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>rúguǒ</b> · Từ loại: <b>Liên từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>nếu</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">如果你饿了，就先吃一点儿。 <button class="tts-btn" onclick="speak("如果你饿了，就先吃一点儿。")">🔊</button></div>
+      <div class="sentence-sub">rú guǒ nǐ è le jiù xiān chī yí diǎnr — Nếu bạn đói thì ăn trước một ít.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-41" onclick="toggleLearn(41)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-41"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(41, 0, this)">如</button><button class="btn-sm" onclick="setStrokeChar(41, 1, this)">果</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(41, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(41, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-41">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w42">
+  <div class="word-head"><div class="word-info">
+    <div class="big">不但 <button class="tts-btn" onclick="speak("不但")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>búdàn</b> · Từ loại: <b>Liên từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>không những</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">这家饭店的菜不但好吃，而且很便宜。 <button class="tts-btn" onclick="speak("这家饭店的菜不但好吃，而且很便宜。")">🔊</button></div>
+      <div class="sentence-sub">zhè jiā fàn diàn de cài bú dàn hǎo chī ér qiě hěn pián yi — Món ở nhà hàng này không những ngon mà còn rất rẻ.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-42" onclick="toggleLearn(42)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-42"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(42, 0, this)">不</button><button class="btn-sm" onclick="setStrokeChar(42, 1, this)">但</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(42, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(42, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-42">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w43">
+  <div class="word-head"><div class="word-info">
+    <div class="big">可是 <button class="tts-btn" onclick="speak("可是")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>kěshì</b> · Từ loại: <b>Liên từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>nhưng mà</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我想去，可是没有时间。 <button class="tts-btn" onclick="speak("我想去，可是没有时间。")">🔊</button></div>
+      <div class="sentence-sub">wǒ xiǎng qù kě shì méi yǒu shí jiān — Tôi muốn đi, nhưng không có thời gian.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-43" onclick="toggleLearn(43)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-43"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(43, 0, this)">可</button><button class="btn-sm" onclick="setStrokeChar(43, 1, this)">是</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(43, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(43, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-43">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w44">
+  <div class="word-head"><div class="word-info">
+    <div class="big">或者 <button class="tts-btn" onclick="speak("或者")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>huòzhě</b> · Từ loại: <b>Liên từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>hoặc là</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">你喝矿泉水或者啤酒？ <button class="tts-btn" onclick="speak("你喝矿泉水或者啤酒？")">🔊</button></div>
+      <div class="sentence-sub">nǐ hē kuàng quán shuǐ huò zhě píjiǔ — Bạn uống nước khoáng hay bia?</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-44" onclick="toggleLearn(44)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-44"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(44, 0, this)">或</button><button class="btn-sm" onclick="setStrokeChar(44, 1, this)">者</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(44, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(44, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-44">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w45">
+  <div class="word-head"><div class="word-info">
+    <div class="big">不用 <button class="tts-btn" onclick="speak("不用")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>búyòng</b> · Từ loại: <b>Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>không cần</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">不用客气，你先吃吧。 <button class="tts-btn" onclick="speak("不用客气，你先吃吧。")">🔊</button></div>
+      <div class="sentence-sub">bú yòng kè qì nǐ xiān chī ba — Không cần khách sáo, bạn ăn trước đi.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-45" onclick="toggleLearn(45)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-45"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(45, 0, this)">不</button><button class="btn-sm" onclick="setStrokeChar(45, 1, this)">用</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(45, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(45, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-45">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w46">
+  <div class="word-head"><div class="word-info">
+    <div class="big">不行 <button class="tts-btn" onclick="speak("不行")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>bùxíng</b> · Từ loại: <b>Động từ / Tính từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>không được</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">今天吃方便面不行，我们吃米饭吧。 <button class="tts-btn" onclick="speak("今天吃方便面不行，我们吃米饭吧。")">🔊</button></div>
+      <div class="sentence-sub">jīn tiān chī fāng biàn miàn bù xíng wǒ men chī mǐ fàn ba — Hôm nay ăn mì ăn liền không được, chúng ta ăn cơm đi.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-46" onclick="toggleLearn(46)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-46"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(46, 0, this)">不</button><button class="btn-sm" onclick="setStrokeChar(46, 1, this)">行</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(46, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(46, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-46">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w47">
+  <div class="word-head"><div class="word-info">
+    <div class="big">大概 <button class="tts-btn" onclick="speak("大概")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>dàgài</b> · Từ loại: <b>Tính từ / Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>có lẽ, khoảng</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">现在大概六点半。 <button class="tts-btn" onclick="speak("现在大概六点半。")">🔊</button></div>
+      <div class="sentence-sub">xiàn zài dà gài liù diǎn bàn — Bây giờ khoảng sáu rưỡi.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-47" onclick="toggleLearn(47)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-47"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(47, 0, this)">大</button><button class="btn-sm" onclick="setStrokeChar(47, 1, this)">概</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(47, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(47, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-47">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w48">
+  <div class="word-head"><div class="word-info">
+    <div class="big">怎么办 <button class="tts-btn" onclick="speak("怎么办")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>zěnme bàn</b> · Từ loại: <b>Cụm từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>làm sao bây giờ</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">没有筷子，怎么办？ <button class="tts-btn" onclick="speak("没有筷子，怎么办？")">🔊</button></div>
+      <div class="sentence-sub">méi yǒu kuài zi zěn me bàn — Không có đũa, làm sao bây giờ?</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-48" onclick="toggleLearn(48)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-48"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(48, 0, this)">怎</button><button class="btn-sm" onclick="setStrokeChar(48, 1, this)">么</button><button class="btn-sm" onclick="setStrokeChar(48, 2, this)">办</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(48, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(48, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-48">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div>
+<div class="word-card" id="w49">
+  <div class="word-head"><div class="word-info">
+    <div class="big">一边 <button class="tts-btn" onclick="speak("一边")">🔊</button> <span class="badge badge-new">Từ mới cấp 3</span></div>
+    <div class="meta">Pinyin: <b>yìbiān</b> · Từ loại: <b>Phó từ</b></div>
+    <div class="word-meaning">Nghĩa: <b>vừa… vừa…; một bên</b></div>
+    <div class="sentence-box">
+      <div class="sentence-zh">我们一边吃饭，一边聊天儿。 <button class="tts-btn" onclick="speak("我们一边吃饭，一边聊天儿。")">🔊</button></div>
+      <div class="sentence-sub">wǒ men yí biān chī fàn yí biān liáo tiānr — Chúng ta vừa ăn cơm vừa trò chuyện.</div>
+    </div>
+    <div style="margin-top:8px;"><button class="btn-sm" id="learn-49" onclick="toggleLearn(49)">☐ Đã học từ này</button></div>
+  </div>
+  <div class="stroke-box">
+    <div class="stroke" id="stroke-49"></div>
+    <div class="stroke-controls"><button class="btn-sm active" onclick="setStrokeChar(49, 0, this)">一</button><button class="btn-sm" onclick="setStrokeChar(49, 1, this)">边</button></div>
+    <div class="stroke-controls">
+      <button class="btn-sm active" onclick="setStrokeMode(49, 'anim', this)">▶ Xem nét</button>
+      <button class="btn-sm" onclick="setStrokeMode(49, 'quiz', this)">✍️ Tập viết</button>
+    </div>
+    <div class="quiz-status" id="status-49">Bấm “Xem nét” để chạy nét mẫu</div>
+  </div></div>
+</div></div><div class="card"><h2>🔁 Từ ôn cấp 1–2 dùng trong bài <span class="badge">không tính là từ mới</span></h2>
+<p>爸爸, 妈妈, 哥哥, 姐姐, 弟弟, 妹妹, 爷爷, 奶奶, 孩子, 家, 朋友, 同学, 老师, 学校, 学习, 工作, 喜欢, 身体, 健康, 生病, 公园, 图书馆, 班, 岁, 客人 (đã học ở Bài 1), 做客, 饭店, 餐厅, 米饭, 面条, 汤, 菜, 肉, 鱼, 蔬菜, 水果, 茶, 咖啡, 牛奶, 面包, 早饭, 午饭, 晚饭, 吃饭, 喝水, 做饭, 买菜, 好吃, 味道, 而且, 还是, 点菜, 结账, 多少钱, 时间</p>
+<p class="hint">Các từ này đã học ở cấp 1–2, xuất hiện trong hội thoại và đoạn văn để câu chuyện tự nhiên — không cần học lại, chỉ để đối chiếu.</p></div>
+
+<div class="card"><h2>🎧 Hội thoại — Bữa cơm nhà <span class="badge">45 lượt · Tiểu Minh × Tiểu Hồng</span></h2>
+<div class="sub">Hội thoại dài, dùng 50 từ mới trong bài. Bấm 🔊 từng lượt để nghe bằng giọng trình duyệt.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+<button class="btn-primary" onclick="speakAllDlg()">▶ Nghe cả đoạn hội thoại</button>
+<button class="btn-sm" id="dlg-py-btn" onclick="toggleDlgPinyin()">Pinyin: tắt</button>
+<button class="btn-sm" id="dlg-vi-btn" onclick="toggleDlgVi()">Dịch: tắt</button>
+</div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("小红，今天你来我家吃饭，我请客！")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby>，<ruby>今天<rt>Jīn tiān</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>来<rt>Lái</rt></ruby><ruby>我<rt>Wǒ</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>吃饭<rt>Chī fàn</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>请客<rt>Qǐng kè</rt></ruby>！</div>
+<div class="dlg-vi hidden">Tiểu Hồng, hôm nay bạn đến nhà mình ăn cơm, mình mời!</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("太好了！你会做饭吗？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>太<rt>Tài</rt></ruby><ruby>好<rt>Hǎo</rt></ruby><ruby>了<rt>Le</rt></ruby>！<ruby>你<rt>Nǐ</rt></ruby><ruby>会<rt>Huì</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？</div>
+<div class="dlg-vi hidden">Tuyệt quá! Bạn biết nấu cơm à?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("会一点儿。今天我们不吃外卖，我自己做饭。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>会<rt>Huì</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby>。<ruby>今天<rt>Jīn tiān</rt></ruby><ruby>我们<rt>Wǒ men</rt></ruby><ruby>不<rt>Bù</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>外卖<rt>Wài mài</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>自<rt>Zì</rt></ruby><ruby>己<rt>Jǐ</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>。</div>
+<div class="dlg-vi hidden">Biết một chút. Hôm nay chúng ta không ăn đồ mang về, mình tự nấu cơm.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("你饿了吗？我有点儿饿了。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>你<rt>Nǐ</rt></ruby><ruby>饿<rt>È</rt></ruby><ruby>了<rt>Le</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？<ruby>我<rt>Wǒ</rt></ruby><ruby>有点儿<rt>Yǒu diǎnr</rt></ruby><ruby>饿<rt>È</rt></ruby><ruby>了<rt>Le</rt></ruby>。</div>
+<div class="dlg-vi hidden">Bạn đói chưa? Mình hơi đói rồi.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("我也很饿。我们先去买菜，然后回家做饭。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>我<rt>Wǒ</rt></ruby><ruby>也<rt>Yě</rt></ruby><ruby>很饿<rt>Hěn è</rt></ruby>。<ruby>我们<rt>Wǒ men</rt></ruby><ruby>先<rt>Xiān</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>买菜<rt>Mǎi cài</rt></ruby>，<ruby>然后<rt>Rán hòu</rt></ruby><ruby>回<rt>Huí</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>。</div>
+<div class="dlg-vi hidden">Mình cũng đói. Chúng ta đi mua thức ăn trước, rồi về nhà nấu cơm.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("好。我们去超市买鸡和牛，还有西瓜和香蕉。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>好<rt>Hǎo</rt></ruby>。<ruby>我们<rt>Wǒ men</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>超市<rt>Chāoshì</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>鸡<rt>Jī</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>牛<rt>Niú</rt></ruby>，<ruby>还<rt>Hái</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>西瓜<rt>Xī guā</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>香蕉<rt>Xiāng jiāo</rt></ruby>。</div>
+<div class="dlg-vi hidden">Được. Chúng ta đi siêu thị mua thịt gà và thịt bò, còn có dưa hấu và chuối.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("超市的菜新鲜吗？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>超市<rt>Chāoshì</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>新鲜<rt>Xīn xiān</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？</div>
+<div class="dlg-vi hidden">Thức ăn ở siêu thị có tươi không?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("很新鲜，而且很便宜。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>很新鲜<rt>Hěn xīn xiān</rt></ruby>，<ruby>而且<rt>Ér qiě</rt></ruby><ruby>很便宜<rt>Hěn pián yi</rt></ruby>。</div>
+<div class="dlg-vi hidden">Rất tươi, mà còn rất rẻ.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("那我们买一点儿鸡和牛，再买一个西瓜。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>那<rt>Nà</rt></ruby><ruby>我们<rt>Wǒ men</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>鸡<rt>Jī</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>牛<rt>Niú</rt></ruby>，<ruby>再<rt>Zài</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>一个<rt>Yí gè</rt></ruby><ruby>西瓜<rt>Xī guā</rt></ruby>。</div>
+<div class="dlg-vi hidden">Vậy chúng ta mua một ít thịt gà và thịt bò, mua thêm một quả dưa hấu.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("好。西瓜很甜，夏天吃西瓜最好。再买一点儿糖和饮料，家里没有饮料了。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>好<rt>Hǎo</rt></ruby>。<ruby>西瓜<rt>Xī guā</rt></ruby><ruby>很甜<rt>Hěn tián</rt></ruby>，<ruby>夏天<rt>Xià tiān</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>西瓜<rt>Xī guā</rt></ruby><ruby>最<rt>Zuì</rt></ruby><ruby>好<rt>Hǎo</rt></ruby>。<ruby>再<rt>Zài</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>糖<rt>Táng</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>饮料<rt>Yǐn liào</rt></ruby>，<ruby>家<rt>Jiā</rt></ruby><ruby>里<rt>Lǐ</rt></ruby><ruby>没<rt>Méi</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>饮料<rt>Yǐn liào</rt></ruby><ruby>了<rt>Le</rt></ruby>。</div>
+<div class="dlg-vi hidden">Được. Dưa hấu rất ngọt, mùa hè ăn dưa hấu là ngon nhất. Mua thêm một ít đường và đồ uống, nhà không còn đồ uống nữa.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("买矿泉水还是啤酒？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>买<rt>Mǎi</rt></ruby><ruby>矿泉水<rt>Kuàng quán shuǐ</rt></ruby><ruby>还是<rt>Hái shì</rt></ruby><ruby>啤酒<rt>Píjiǔ</rt></ruby>？</div>
+<div class="dlg-vi hidden">Mua nước khoáng hay bia?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("买矿泉水吧。我不喝酒，可是爸爸喜欢喝啤酒。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>买<rt>Mǎi</rt></ruby><ruby>矿泉水<rt>Kuàng quán shuǐ</rt></ruby><ruby>吧<rt>Ba</rt></ruby>。<ruby>我<rt>Wǒ</rt></ruby><ruby>不<rt>Bù</rt></ruby><ruby>喝<rt>Hē</rt></ruby><ruby>酒<rt>Jiǔ</rt></ruby>，<ruby>可是<rt>Kě shì</rt></ruby><ruby>爸爸<rt>Bà ba</rt></ruby><ruby>喜<rt>Xǐ</rt></ruby><ruby>欢<rt>Huān</rt></ruby><ruby>喝<rt>Hē</rt></ruby><ruby>啤酒<rt>Píjiǔ</rt></ruby>。</div>
+<div class="dlg-vi hidden">Mua nước khoáng đi. Mình không uống rượu, nhưng bố thích uống bia.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("那就买一瓶矿泉水，再买一瓶啤酒给叔叔。瓶子别扔，回家可以再用。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>那<rt>Nà</rt></ruby><ruby>就<rt>Jiù</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>一瓶矿泉水<rt>Yí píng kuàng quán shuǐ</rt></ruby>，<ruby>再<rt>Zài</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>一瓶啤酒<rt>Yí píng pí jiǔ</rt></ruby><ruby>给<rt>Gěi</rt></ruby><ruby>叔叔<rt>Shū shu</rt></ruby>。<ruby>瓶子<rt>Píng zi</rt></ruby><ruby>别<rt>Bié</rt></ruby><ruby>扔<rt>Rēng</rt></ruby>，<ruby>回<rt>Huí</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>可以<rt>Kě yǐ</rt></ruby><ruby>再<rt>Zài</rt></ruby><ruby>用<rt>Yòng</rt></ruby>。</div>
+<div class="dlg-vi hidden">Vậy thì mua một chai nước khoáng, mua thêm một chai bia cho chú. Đừng vứt chai đi, về nhà còn dùng được.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("饮料里要加冰吗？夏天喝冰饮料很好。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>饮料<rt>Yǐn liào</rt></ruby><ruby>里<rt>Lǐ</rt></ruby><ruby>要<rt>Yào</rt></ruby><ruby>加<rt>Jiā</rt></ruby><ruby>冰<rt>Bīng</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？<ruby>夏天<rt>Xià tiān</rt></ruby><ruby>喝<rt>Hē</rt></ruby><ruby>冰饮料<rt>Bīng yǐn liào</rt></ruby><ruby>很<rt>Hěn</rt></ruby><ruby>好<rt>Hǎo</rt></ruby>。</div>
+<div class="dlg-vi hidden">Đồ uống có cần thêm đá không? Mùa hè uống đồ uống lạnh rất ngon.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("好，加一点儿冰。哦，冰箱里还有冰激凌和蛋糕。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>好<rt>Hǎo</rt></ruby>，<ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>冰<rt>Bīng</rt></ruby>。<ruby>哦<rt>Ó</rt></ruby>，<ruby>冰箱<rt>Bīng xiāng</rt></ruby><ruby>里<rt>Lǐ</rt></ruby><ruby>还<rt>Hái</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>冰激凌<rt>Bīng jī líng</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby>。</div>
+<div class="dlg-vi hidden">Được, thêm một ít đá. À, trong tủ lạnh còn kem và bánh ngọt.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("冰激凌！我很喜欢吃冰激凌。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>冰激凌<rt>Bīng jī líng</rt></ruby>！<ruby>我<rt>Wǒ</rt></ruby><ruby>很<rt>Hěn</rt></ruby><ruby>喜<rt>Xǐ</rt></ruby><ruby>欢<rt>Huān</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>冰激凌<rt>Bīng jī líng</rt></ruby>。</div>
+<div class="dlg-vi hidden">Kem! Mình rất thích ăn kem.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("我知道。先吃饭，然后再吃冰激凌。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>我<rt>Wǒ</rt></ruby><ruby>知<rt>Zhī</rt></ruby><ruby>道<rt>Dào</rt></ruby>。<ruby>先<rt>Xiān</rt></ruby><ruby>吃饭<rt>Chī fàn</rt></ruby>，<ruby>然后<rt>Rán hòu</rt></ruby><ruby>再<rt>Zài</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>冰激凌<rt>Bīng jī líng</rt></ruby>。</div>
+<div class="dlg-vi hidden">Mình biết. Ăn cơm trước, rồi mới ăn kem.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("回家了。你先坐，我去做饭。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>回<rt>Huí</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>了<rt>Le</rt></ruby>。<ruby>你<rt>Nǐ</rt></ruby><ruby>先<rt>Xiān</rt></ruby><ruby>坐<rt>Zuò</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>。</div>
+<div class="dlg-vi hidden">Về nhà rồi. Bạn ngồi trước đi, mình đi nấu cơm.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("我帮你吧。先把菜放在桌子上。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>我<rt>Wǒ</rt></ruby><ruby>帮<rt>Bāng</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>吧<rt>Ba</rt></ruby>。<ruby>先<rt>Xiān</rt></ruby><ruby>把<rt>Bǎ</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>放<rt>Fàng</rt></ruby><ruby>在<rt>Zài</rt></ruby><ruby>桌子<rt>Zhuō zi</rt></ruby><ruby>上<rt>Shàng</rt></ruby>。</div>
+<div class="dlg-vi hidden">Mình giúp bạn nhé. Đặt thức ăn lên bàn trước đã.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("好。筷子、碗、盘子和勺子都在厨房里。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>好<rt>Hǎo</rt></ruby>。<ruby>筷子<rt>Kuài zi</rt></ruby>、<ruby>碗<rt>Wǎn</rt></ruby>、<ruby>盘子<rt>Pán zi</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>勺子<rt>Sháo zi</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>在<rt>Zài</rt></ruby><ruby>厨房<rt>Chú fáng</rt></ruby><ruby>里<rt>Lǐ</rt></ruby>。</div>
+<div class="dlg-vi hidden">Được. Đũa, bát, đĩa và thìa đều ở trong bếp.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("我去拿。你用电做饭吗？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>我<rt>Wǒ</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>拿<rt>Ná</rt></ruby>。<ruby>你<rt>Nǐ</rt></ruby><ruby>用<rt>Yòng</rt></ruby><ruby>电<rt>Diàn</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？</div>
+<div class="dlg-vi hidden">Mình đi lấy. Bạn nấu cơm bằng bếp điện à?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("对，我用电饭锅做饭，很方便。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>对<rt>Duì</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>用<rt>Yòng</rt></ruby><ruby>电饭锅<rt>Diàn fàn guō</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>，<ruby>很方便<rt>Hěn fāng biàn</rt></ruby>。</div>
+<div class="dlg-vi hidden">Đúng, mình nấu cơm bằng nồi cơm điện, rất tiện.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("厨房很干净，你常常打扫吗？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>厨房<rt>Chú fáng</rt></ruby><ruby>很干净<rt>Hěn gān jìng</rt></ruby>，<ruby>你<rt>Nǐ</rt></ruby><ruby>常常<rt>Cháng cháng</rt></ruby><ruby>打扫<rt>Dǎ sǎo</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？</div>
+<div class="dlg-vi hidden">Bếp rất sạch, bạn thường dọn dẹp à?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("对，我每天都打扫厨房。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>对<rt>Duì</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>每<rt>Měi</rt></ruby><ruby>天<rt>Tiān</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>打扫<rt>Dǎ sǎo</rt></ruby><ruby>厨房<rt>Chú fáng</rt></ruby>。</div>
+<div class="dlg-vi hidden">Đúng, ngày nào mình cũng dọn bếp.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("这个菜怎么做？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>这个<rt>Zhè ge</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>怎么<rt>Zěn me</rt></ruby><ruby>做<rt>Zuò</rt></ruby>？</div>
+<div class="dlg-vi hidden">Món này làm thế nào?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("先放一点儿油，然后放鸡，再加一点儿糖。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>先<rt>Xiān</rt></ruby><ruby>放<rt>Fàng</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>油<rt>Yóu</rt></ruby>，<ruby>然后<rt>Rán hòu</rt></ruby><ruby>放<rt>Fàng</rt></ruby><ruby>鸡<rt>Jī</rt></ruby>，<ruby>再<rt>Zài</rt></ruby><ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>糖<rt>Táng</rt></ruby>。</div>
+<div class="dlg-vi hidden">Cho một ít dầu trước, rồi cho thịt gà, thêm một ít đường.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("闻起来很香！你尝一尝，味道怎样？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>闻起来<rt>Wén qǐ lái</rt></ruby><ruby>很香<rt>Hěn xiāng</rt></ruby>！<ruby>你<rt>Nǐ</rt></ruby><ruby>尝一尝<rt>Cháng yí cháng</rt></ruby>，<ruby>味道<rt>Wèi dào</rt></ruby><ruby>怎样<rt>Zěn yàng</rt></ruby>？</div>
+<div class="dlg-vi hidden">Ngửi thấy rất thơm! Bạn nếm thử xem, vị thế nào?</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("嗯，挺好吃的，味道特别好。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>嗯<rt>En</rt></ruby>，<ruby>挺好吃<rt>Tǐng hǎo chī</rt></ruby><ruby>的<rt>De</rt></ruby>，<ruby>味道<rt>Wèi dào</rt></ruby><ruby>特别好<rt>Tè bié hǎo</rt></ruby>。</div>
+<div class="dlg-vi hidden">Ừm, khá ngon, vị đặc biệt ngon.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("可是有一点儿咸，怎么办？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>可是<rt>Kě shì</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>咸<rt>Xián</rt></ruby>，<ruby>怎么办<rt>Zěn me bàn</rt></ruby>？</div>
+<div class="dlg-vi hidden">Nhưng hơi mặn một chút, làm sao bây giờ?</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("不用着急，加一点儿水就好了。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>不用<rt>Bú yòng</rt></ruby><ruby>着急<rt>Zháo jí</rt></ruby>，<ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>水<rt>Shuǐ</rt></ruby><ruby>就<rt>Jiù</rt></ruby><ruby>好<rt>Hǎo</rt></ruby><ruby>了<rt>Le</rt></ruby>。</div>
+<div class="dlg-vi hidden">Không cần lo, thêm một ít nước là được.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("好。吃饭了！我们一边吃饭，一边聊天儿。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>好<rt>Hǎo</rt></ruby>。<ruby>吃饭<rt>Chī fàn</rt></ruby><ruby>了<rt>Le</rt></ruby>！<ruby>我们<rt>Wǒ men</rt></ruby><ruby>一边<rt>Yí biān</rt></ruby><ruby>吃饭<rt>Chī fàn</rt></ruby>，<ruby>一边<rt>Yí biān</rt></ruby><ruby>聊天儿<rt>Liáo tiānr</rt></ruby>。</div>
+<div class="dlg-vi hidden">Được. Ăn cơm thôi! Chúng ta vừa ăn cơm vừa trò chuyện.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("今天的菜不但好吃，而且很新鲜。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>不但<rt>Bú dàn</rt></ruby><ruby>好吃<rt>Hǎo chī</rt></ruby>，<ruby>而且<rt>Ér qiě</rt></ruby><ruby>很新鲜<rt>Hěn xīn xiān</rt></ruby>。</div>
+<div class="dlg-vi hidden">Món hôm nay không những ngon mà còn rất tươi.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("如果你喜欢，就多吃一点儿。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>如果<rt>Rú guǒ</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>喜<rt>Xǐ</rt></ruby><ruby>欢<rt>Huān</rt></ruby>，<ruby>就<rt>Jiù</rt></ruby><ruby>多<rt>Duō</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby>。</div>
+<div class="dlg-vi hidden">Nếu bạn thích thì ăn nhiều một chút.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("我已经吃饱了，真的吃不下了。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>我<rt>Wǒ</rt></ruby><ruby>已经<rt>Yǐ jīng</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>饱<rt>Bǎo</rt></ruby><ruby>了<rt>Le</rt></ruby>，<ruby>真的<rt>Zhēn de</rt></ruby><ruby>吃不下<rt>Chī bú xià</rt></ruby><ruby>了<rt>Le</rt></ruby>。</div>
+<div class="dlg-vi hidden">Mình đã no rồi, thật sự không ăn nổi nữa.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("那喝一点儿水吧。你渴了吗？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>那<rt>Nà</rt></ruby><ruby>喝<rt>Hē</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>水<rt>Shuǐ</rt></ruby><ruby>吧<rt>Ba</rt></ruby>。<ruby>你<rt>Nǐ</rt></ruby><ruby>渴<rt>Kě</rt></ruby><ruby>了<rt>Le</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？</div>
+<div class="dlg-vi hidden">Vậy uống một ít nước nhé. Bạn khát chưa?</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("有一点儿渴。谢谢！")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>有<rt>Yǒu</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>渴<rt>Kě</rt></ruby>。<ruby>谢谢<rt>Xiè xie</rt></ruby>！</div>
+<div class="dlg-vi hidden">Hơi khát một chút. Cảm ơn!</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("吃完饭，我们吃蛋糕或者吃方便面？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>吃<rt>Chī</rt></ruby><ruby>完<rt>Wán</rt></ruby><ruby>饭<rt>Fàn</rt></ruby>，<ruby>我们<rt>Wǒ men</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby><ruby>或者<rt>Huò zhě</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>方便面<rt>Fāng biàn miàn</rt></ruby>？</div>
+<div class="dlg-vi hidden">Ăn cơm xong, chúng ta ăn bánh ngọt hay mì ăn liền?</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("不行，方便面不健康。我们吃蛋糕吧。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>不行<rt>Bù xíng</rt></ruby>，<ruby>方便面<rt>Fāng biàn miàn</rt></ruby><ruby>不<rt>Bù</rt></ruby><ruby>健康<rt>Jiàn kāng</rt></ruby>。<ruby>我们<rt>Wǒ men</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby><ruby>吧<rt>Ba</rt></ruby>。</div>
+<div class="dlg-vi hidden">Không được, mì ăn liền không tốt cho sức khỏe. Chúng ta ăn bánh ngọt đi.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("好。其实蛋糕是我妈妈做的，很甜，很好吃。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>好<rt>Hǎo</rt></ruby>。<ruby>其实<rt>Qí shí</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby><ruby>是<rt>Shì</rt></ruby><ruby>我<rt>Wǒ</rt></ruby><ruby>妈妈<rt>Mā ma</rt></ruby><ruby>做<rt>Zuò</rt></ruby><ruby>的<rt>De</rt></ruby>，<ruby>很甜<rt>Hěn tián</rt></ruby>，<ruby>很好吃<rt>Hěn hǎo chī</rt></ruby>。</div>
+<div class="dlg-vi hidden">Được. Thực ra bánh ngọt là mẹ mình làm, rất ngọt, rất ngon.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("你妈妈做的蛋糕一般都很甜吗？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>你<rt>Nǐ</rt></ruby><ruby>妈妈<rt>Mā ma</rt></ruby><ruby>做<rt>Zuò</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby><ruby>一般<rt>Yí bān</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>很甜<rt>Hěn tián</rt></ruby><ruby>吗<rt>Ma</rt></ruby>？</div>
+<div class="dlg-vi hidden">Bánh mẹ bạn làm thường đều rất ngọt à?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("一般都很甜。哦，好像有人来了，是爸爸。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>一般<rt>Yí bān</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>很甜<rt>Hěn tián</rt></ruby>。<ruby>哦<rt>Ó</rt></ruby>，<ruby>好像<rt>Hǎo xiàng</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>人<rt>Rén</rt></ruby><ruby>来<rt>Lái</rt></ruby><ruby>了<rt>Le</rt></ruby>，<ruby>是<rt>Shì</rt></ruby><ruby>爸爸<rt>Bà ba</rt></ruby>。</div>
+<div class="dlg-vi hidden">Thường đều rất ngọt. Ồ, hình như có người đến, là bố.</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("叔叔好！今天的饭大概几点吃？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>叔叔<rt>Shū shu</rt></ruby><ruby>好<rt>Hǎo</rt></ruby>！<ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>饭<rt>Fàn</rt></ruby><ruby>大概<rt>Dà gài</rt></ruby><ruby>几<rt>Jǐ</rt></ruby><ruby>点<rt>Diǎn</rt></ruby><ruby>吃<rt>Chī</rt></ruby>？</div>
+<div class="dlg-vi hidden">Chú ạ! Bữa cơm hôm nay khoảng mấy giờ ăn?</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("大概六点半。明天我们去饭店，你先看菜单，想吃什么？")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>大概<rt>Dà gài</rt></ruby><ruby>六<rt>Liù</rt></ruby><ruby>点<rt>Diǎn</rt></ruby><ruby>半<rt>Bàn</rt></ruby>。<ruby>明天<rt>Míng tiān</rt></ruby><ruby>我们<rt>Wǒ men</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>饭<rt>Fàn</rt></ruby><ruby>店<rt>Diàn</rt></ruby>，<ruby>你<rt>Nǐ</rt></ruby><ruby>先<rt>Xiān</rt></ruby><ruby>看<rt>Kàn</rt></ruby><ruby>菜单<rt>Cài dān</rt></ruby>，<ruby>想<rt>Xiǎng</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>什么<rt>Shén me</rt></ruby>？</div>
+<div class="dlg-vi hidden">Khoảng sáu rưỡi. Ngày mai chúng ta đi nhà hàng, bạn xem thực đơn trước, muốn ăn gì?</div></div>
+<div class="dlg-line"><span class="dlg-sp hong">小红</span><button class="tts-btn" onclick="speak("谢谢！今天的晚饭真好，我很开心。")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>谢谢<rt>Xiè xie</rt></ruby>！<ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>晚饭<rt>Wǎn fàn</rt></ruby><ruby>真好<rt>Zhēn hǎo</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>很<rt>Hěn</rt></ruby><ruby>开心<rt>Kāi xīn</rt></ruby>。</div>
+<div class="dlg-vi hidden">Cảm ơn! Bữa tối hôm nay thật tuyệt, mình rất vui.</div></div>
+<div class="dlg-line"><span class="dlg-sp ming">小明</span><button class="tts-btn" onclick="speak("下次你再来，我还请客！")">🔊</button>
+<div class="dlg-zh hide-ruby" data-dlg><ruby>下次<rt>Xià cì</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>再<rt>Zài</rt></ruby><ruby>来<rt>Lái</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>还<rt>Hái</rt></ruby><ruby>请客<rt>Qǐng kè</rt></ruby>！</div>
+<div class="dlg-vi hidden">Lần sau bạn lại đến, mình lại mời!</div></div>
+</div>
+<div class="card"><h2>📖 Đoạn văn — 我们家的晚饭 (Bữa tối nhà tôi) <span class="badge">đọc hiểu</span></h2>
+<div class="sub">Đoạn văn dùng lại gần hết 50 từ mới trong bài, theo cùng câu chuyện bữa cơm nhà trong hội thoại.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+<button class="btn-primary" onclick="speakAllRead()">▶ Nghe cả đoạn văn</button>
+<button class="btn-sm" id="read-py-btn" onclick="toggleReadPinyin()">Pinyin: tắt</button>
+<button class="btn-sm" id="read-vi-btn" onclick="toggleReadVi()">Dịch: tắt</button>
+</div>
+<div class="reading-box"><p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>今天<rt>Jīn tiān</rt></ruby><ruby>晚上<rt>Wǎn shang</rt></ruby>，<ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>来<rt>Lái</rt></ruby><ruby>我<rt>Wǒ</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>吃饭<rt>Chī fàn</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>请客<rt>Qǐng kè</rt></ruby>。<ruby>下午<rt>Xià wǔ</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>先<rt>Xiān</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>超市<rt>Chāoshì</rt></ruby><ruby>买菜<rt>Mǎi cài</rt></ruby>，<ruby>然后<rt>Rán hòu</rt></ruby><ruby>回<rt>Huí</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>。</span> <button class="tts-btn" onclick="speak("今天晚上，小红来我家吃饭，我请客。下午，我先去超市买菜，然后回家做饭。")">🔊</button></p><p class="read-vi hidden">Tối nay, Tiểu Hồng đến nhà tôi ăn cơm, tôi mời. Buổi chiều, tôi đi siêu thị mua thức ăn trước, rồi về nhà nấu cơm.</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>超市<rt>Chāoshì</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>很新鲜<rt>Hěn xīn xiān</rt></ruby>。<ruby>鸡<rt>Jī</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>牛<rt>Niú</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>很<rt>Hěn</rt></ruby><ruby>好<rt>Hǎo</rt></ruby>，<ruby>还<rt>Hái</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>西瓜<rt>Xī guā</rt></ruby>、<ruby>香蕉<rt>Xiāng jiāo</rt></ruby>、<ruby>糖<rt>Táng</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>饮料<rt>Yǐn liào</rt></ruby>。<ruby>我<rt>Wǒ</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>了<rt>Le</rt></ruby><ruby>一瓶矿泉水<rt>Yí píng kuàng quán shuǐ</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>一瓶啤酒<rt>Yí píng pí jiǔ</rt></ruby>，<ruby>还<rt>Hái</rt></ruby><ruby>买<rt>Mǎi</rt></ruby><ruby>了<rt>Le</rt></ruby><ruby>一个<rt>Yí gè</rt></ruby><ruby>西瓜<rt>Xī guā</rt></ruby>。<ruby>西瓜<rt>Xī guā</rt></ruby><ruby>很甜<rt>Hěn tián</rt></ruby>，<ruby>夏天<rt>Xià tiān</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>西瓜<rt>Xī guā</rt></ruby><ruby>最<rt>Zuì</rt></ruby><ruby>好<rt>Hǎo</rt></ruby>。</span> <button class="tts-btn" onclick="speak("超市的菜很新鲜。鸡和牛都很好，还有西瓜、香蕉、糖和饮料。我买了一瓶矿泉水和一瓶啤酒，还买了一个西瓜。西瓜很甜，夏天吃西瓜最好。")">🔊</button></p><p class="read-vi hidden">Thức ăn ở siêu thị rất tươi. Thịt gà và thịt bò đều ngon, còn có dưa hấu, chuối, đường và đồ uống. Tôi mua một chai nước khoáng và một chai bia, còn mua một quả dưa hấu. Dưa hấu rất ngọt, mùa hè ăn dưa hấu là ngon nhất.</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>回<rt>Huí</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>以后<rt>Yǐ hòu</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>把<rt>Bǎ</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>放<rt>Fàng</rt></ruby><ruby>在<rt>Zài</rt></ruby><ruby>桌子<rt>Zhuō zi</rt></ruby><ruby>上<rt>Shàng</rt></ruby>。<ruby>筷子<rt>Kuài zi</rt></ruby>、<ruby>碗<rt>Wǎn</rt></ruby>、<ruby>盘子<rt>Pán zi</rt></ruby><ruby>和<rt>Hé</rt></ruby><ruby>勺子<rt>Sháo zi</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>在<rt>Zài</rt></ruby><ruby>厨房<rt>Chú fáng</rt></ruby><ruby>里<rt>Lǐ</rt></ruby>。<ruby>厨房<rt>Chú fáng</rt></ruby><ruby>很干净<rt>Hěn gān jìng</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>每<rt>Měi</rt></ruby><ruby>天<rt>Tiān</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>打扫<rt>Dǎ sǎo</rt></ruby><ruby>厨房<rt>Chú fáng</rt></ruby>。<ruby>我<rt>Wǒ</rt></ruby><ruby>用<rt>Yòng</rt></ruby><ruby>电饭锅<rt>Diàn fàn guō</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>，<ruby>很方便<rt>Hěn fāng biàn</rt></ruby>。</span> <button class="tts-btn" onclick="speak("回家以后，我把菜放在桌子上。筷子、碗、盘子和勺子都在厨房里。厨房很干净，我每天都打扫厨房。我用电饭锅做饭，很方便。")">🔊</button></p><p class="read-vi hidden">Về nhà, tôi đặt thức ăn lên bàn. Đũa, bát, đĩa và thìa đều ở trong bếp. Bếp rất sạch, ngày nào tôi cũng dọn bếp. Tôi nấu cơm bằng nồi cơm điện, rất tiện.</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>来<rt>Lái</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>时候<rt>Shí hou</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>正在<rt>Zhèng zài</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>。<ruby>她<rt>Tā</rt></ruby><ruby>问<rt>Wèn</rt></ruby><ruby>我<rt>Wǒ</rt></ruby>：“<ruby>这个<rt>Zhè ge</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>怎么<rt>Zěn me</rt></ruby><ruby>做<rt>Zuò</rt></ruby>？”<ruby>我<rt>Wǒ</rt></ruby><ruby>说<rt>Shuō</rt></ruby>：“<ruby>先<rt>Xiān</rt></ruby><ruby>放<rt>Fàng</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>油<rt>Yóu</rt></ruby>，<ruby>然后<rt>Rán hòu</rt></ruby><ruby>放<rt>Fàng</rt></ruby><ruby>鸡<rt>Jī</rt></ruby>，<ruby>再<rt>Zài</rt></ruby><ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>糖<rt>Táng</rt></ruby>。”<ruby>她<rt>Tā</rt></ruby><ruby>尝一尝<rt>Cháng yí cháng</rt></ruby>，<ruby>说<rt>Shuō</rt></ruby>：“<ruby>味道<rt>Wèi dào</rt></ruby><ruby>怎样<rt>Zěn yàng</rt></ruby>？<ruby>挺好吃<rt>Tǐng hǎo chī</rt></ruby><ruby>的<rt>De</rt></ruby>，<ruby>味道<rt>Wèi dào</rt></ruby><ruby>特别好<rt>Tè bié hǎo</rt></ruby>！”</span> <button class="tts-btn" onclick="speak("小红来的时候，我正在做饭。她问我：“这个菜怎么做？”我说：“先放一点儿油，然后放鸡，再加一点儿糖。”她尝一尝，说：“味道怎样？挺好吃的，味道特别好！”")">🔊</button></p><p class="read-vi hidden">Khi Tiểu Hồng đến, tôi đang nấu cơm. Bạn ấy hỏi tôi: “Món này làm thế nào?” Tôi nói: “Cho một ít dầu trước, rồi cho thịt gà, thêm một ít đường.” Bạn ấy nếm thử rồi nói: “Vị thế nào? Khá ngon, vị đặc biệt ngon!”</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>可是<rt>Kě shì</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>咸<rt>Xián</rt></ruby>，<ruby>怎么办<rt>Zěn me bàn</rt></ruby>？<ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>说<rt>Shuō</rt></ruby>：“<ruby>不用<rt>Bú yòng</rt></ruby><ruby>着急<rt>Zháo jí</rt></ruby>，<ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>水<rt>Shuǐ</rt></ruby><ruby>就<rt>Jiù</rt></ruby><ruby>好<rt>Hǎo</rt></ruby><ruby>了<rt>Le</rt></ruby>。”<ruby>我们<rt>Wǒ men</rt></ruby><ruby>一边<rt>Yí biān</rt></ruby><ruby>吃饭<rt>Chī fàn</rt></ruby>，<ruby>一边<rt>Yí biān</rt></ruby><ruby>聊天儿<rt>Liáo tiānr</rt></ruby>。<ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>不但<rt>Bú dàn</rt></ruby><ruby>好吃<rt>Hǎo chī</rt></ruby>，<ruby>而且<rt>Ér qiě</rt></ruby><ruby>很新鲜<rt>Hěn xīn xiān</rt></ruby>。</span> <button class="tts-btn" onclick="speak("可是菜有一点儿咸，怎么办？小红说：“不用着急，加一点儿水就好了。”我们一边吃饭，一边聊天儿。今天的菜不但好吃，而且很新鲜。")">🔊</button></p><p class="read-vi hidden">Nhưng món hơi mặn một chút, làm sao bây giờ? Tiểu Hồng nói: “Không cần lo, thêm một ít nước là được.” Chúng tôi vừa ăn cơm vừa trò chuyện. Món hôm nay không những ngon mà còn rất tươi.</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>我们<rt>Wǒ men</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>饿<rt>È</rt></ruby><ruby>了<rt>Le</rt></ruby>，<ruby>吃<rt>Chī</rt></ruby><ruby>了<rt>Le</rt></ruby><ruby>很<rt>Hěn</rt></ruby><ruby>多<rt>Duō</rt></ruby><ruby>饭<rt>Fàn</rt></ruby>。<ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>说<rt>Shuō</rt></ruby><ruby>她<rt>Tā</rt></ruby><ruby>已经<rt>Yǐ jīng</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>饱<rt>Bǎo</rt></ruby><ruby>了<rt>Le</rt></ruby>，<ruby>真的<rt>Zhēn de</rt></ruby><ruby>吃不下<rt>Chī bú xià</rt></ruby><ruby>了<rt>Le</rt></ruby>。<ruby>我<rt>Wǒ</rt></ruby><ruby>问<rt>Wèn</rt></ruby><ruby>她<rt>Tā</rt></ruby><ruby>渴<rt>Kě</rt></ruby><ruby>不<rt>Bù</rt></ruby><ruby>渴<rt>Kě</rt></ruby>，<ruby>她<rt>Tā</rt></ruby><ruby>说<rt>Shuō</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>渴<rt>Kě</rt></ruby>，<ruby>就<rt>Jiù</rt></ruby><ruby>喝<rt>Hē</rt></ruby><ruby>了<rt>Le</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>水<rt>Shuǐ</rt></ruby>。</span> <button class="tts-btn" onclick="speak("我们都饿了，吃了很多饭。小红说她已经吃饱了，真的吃不下了。我问她渴不渴，她说有一点儿渴，就喝了一点儿水。")">🔊</button></p><p class="read-vi hidden">Chúng tôi đều đói, ăn rất nhiều cơm. Tiểu Hồng nói bạn ấy đã no rồi, thật sự không ăn nổi nữa. Tôi hỏi bạn ấy có khát không, bạn ấy nói hơi khát, bèn uống một ít nước.</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>吃<rt>Chī</rt></ruby><ruby>完<rt>Wán</rt></ruby><ruby>饭<rt>Fàn</rt></ruby>，<ruby>我们<rt>Wǒ men</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby><ruby>或者<rt>Huò zhě</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>冰激凌<rt>Bīng jī líng</rt></ruby>？<ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>说<rt>Shuō</rt></ruby><ruby>不行<rt>Bù xíng</rt></ruby>，<ruby>方便面<rt>Fāng biàn miàn</rt></ruby><ruby>不<rt>Bù</rt></ruby><ruby>健康<rt>Jiàn kāng</rt></ruby>。<ruby>其实<rt>Qí shí</rt></ruby><ruby>蛋糕<rt>Dàn gāo</rt></ruby><ruby>是<rt>Shì</rt></ruby><ruby>我<rt>Wǒ</rt></ruby><ruby>妈妈<rt>Mā ma</rt></ruby><ruby>做<rt>Zuò</rt></ruby><ruby>的<rt>De</rt></ruby>，<ruby>一般<rt>Yí bān</rt></ruby><ruby>都<rt>Dōu</rt></ruby><ruby>很甜<rt>Hěn tián</rt></ruby>。<ruby>冰箱<rt>Bīng xiāng</rt></ruby><ruby>里<rt>Lǐ</rt></ruby><ruby>还<rt>Hái</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>冰激凌<rt>Bīng jī líng</rt></ruby>，<ruby>饮料<rt>Yǐn liào</rt></ruby><ruby>里<rt>Lǐ</rt></ruby><ruby>可以<rt>Kě yǐ</rt></ruby><ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>冰<rt>Bīng</rt></ruby>。</span> <button class="tts-btn" onclick="speak("吃完饭，我们吃蛋糕或者吃冰激凌？小红说不行，方便面不健康。其实蛋糕是我妈妈做的，一般都很甜。冰箱里还有冰激凌，饮料里可以加一点儿冰。")">🔊</button></p><p class="read-vi hidden">Ăn cơm xong, chúng tôi ăn bánh ngọt hay ăn kem? Tiểu Hồng nói không được, mì ăn liền không tốt cho sức khỏe. Thực ra bánh ngọt là mẹ tôi làm, thường đều rất ngọt. Trong tủ lạnh còn kem, trong đồ uống có thể thêm một ít đá.</p>
+<p style="text-indent:2em;margin:8px 0;"><span class="reading-zh hide-ruby" data-read><ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>晚饭<rt>Wǎn fàn</rt></ruby><ruby>大概<rt>Dà gài</rt></ruby><ruby>六<rt>Liù</rt></ruby><ruby>点<rt>Diǎn</rt></ruby><ruby>半<rt>Bàn</rt></ruby><ruby>吃<rt>Chī</rt></ruby>。<ruby>我们<rt>Wǒ men</rt></ruby><ruby>吃得<rt>Chī de</rt></ruby><ruby>很<rt>Hěn</rt></ruby><ruby>高兴<rt>Gāo xìng</rt></ruby>。<ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>说<rt>Shuō</rt></ruby>：“<ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>晚饭<rt>Wǎn fàn</rt></ruby><ruby>真好<rt>Zhēn hǎo</rt></ruby>，<ruby>下次<rt>Xià cì</rt></ruby><ruby>我<rt>Wǒ</rt></ruby><ruby>还<rt>Hái</rt></ruby><ruby>来<rt>Lái</rt></ruby>，<ruby>你<rt>Nǐ</rt></ruby><ruby>还<rt>Hái</rt></ruby><ruby>请客<rt>Qǐng kè</rt></ruby>！”<ruby>如果<rt>Rú guǒ</rt></ruby><ruby>明天<rt>Míng tiān</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>时间<rt>Shí jiān</rt></ruby>，<ruby>我们<rt>Wǒ men</rt></ruby><ruby>就<rt>Jiù</rt></ruby><ruby>一起<rt>Yí qǐ</rt></ruby><ruby>去<rt>Qù</rt></ruby><ruby>饭<rt>Fàn</rt></ruby><ruby>店<rt>Diàn</rt></ruby><ruby>吃饭<rt>Chī fàn</rt></ruby>，<ruby>先<rt>Xiān</rt></ruby><ruby>看<rt>Kàn</rt></ruby><ruby>菜单<rt>Cài dān</rt></ruby>，<ruby>再<rt>Zài</rt></ruby><ruby>点菜<rt>Diǎn cài</rt></ruby>。</span> <button class="tts-btn" onclick="speak("今天的晚饭大概六点半吃。我们吃得很高兴。小红说：“今天的晚饭真好，下次我还来，你还请客！”如果明天有时间，我们就一起去饭店吃饭，先看菜单，再点菜。")">🔊</button></p><p class="read-vi hidden">Bữa tối hôm nay ăn khoảng sáu rưỡi. Chúng tôi ăn rất vui. Tiểu Hồng nói: “Bữa tối hôm nay thật tuyệt, lần sau tôi lại đến, bạn lại mời nhé!” Nếu ngày mai có thời gian, chúng tôi sẽ cùng đi nhà hàng ăn cơm, xem thực đơn trước, rồi gọi món.</p></div>
+</div>
+<div class="card"><h2>⚖️ Ngữ pháp cấp 3 <span class="badge">2 điểm · theo syllabus HSK 3.0</span></h2>
+<div class="gram-intro">
+<div><b>1. 不但……，而且…… — không những……, mà còn……</b></div>
+<div>Dùng khi hai mặt tốt (hoặc hai sự việc) cùng đúng. Vế đầu dùng 不但, vế sau dùng 而且, hai vế phải song song với nhau: <b>不但 + A，而且 + B</b>.</div>
+<div class="gram-ex"><button class="tts-btn" onclick="speak('这家饭店的菜不但好吃，而且很便宜。')">🔊</button> <span class="hide-ruby"><ruby>这<rt>Zhè</rt></ruby><ruby>家<rt>Jiā</rt></ruby><ruby>饭<rt>Fàn</rt></ruby><ruby>店<rt>Diàn</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>不但<rt>Bú dàn</rt></ruby><ruby>好吃<rt>Hǎo chī</rt></ruby>，<ruby>而且<rt>Ér qiě</rt></ruby><ruby>很便宜<rt>Hěn pián yi</rt></ruby>。</span> <span class="hint">(Món ở nhà hàng này không những ngon mà còn rất rẻ.)</span></div>
+<div class="gram-ex"><button class="tts-btn" onclick="speak('小红不但会做饭，而且做得很好吃。')">🔊</button> <span class="hide-ruby"><ruby>小<rt>Xiǎo</rt></ruby><ruby>红<rt>Hóng</rt></ruby><ruby>不但<rt>Bú dàn</rt></ruby><ruby>会<rt>Huì</rt></ruby><ruby>做饭<rt>Zuò fàn</rt></ruby>，<ruby>而且<rt>Ér qiě</rt></ruby><ruby>做得<rt>Zuò de</rt></ruby><ruby>很好吃<rt>Hěn hǎo chī</rt></ruby>。</span> <span class="hint">(Tiểu Hồng không những biết nấu cơm mà nấu còn rất ngon.)</span></div>
+<div class="gram-ex"><button class="tts-btn" onclick="speak('今天的菜不但新鲜，而且很甜。')">🔊</button> <span class="hide-ruby"><ruby>今天<rt>Jīn tiān</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>不但<rt>Bú dàn</rt></ruby><ruby>新鲜<rt>Xīn xiān</rt></ruby>，<ruby>而且<rt>Ér qiě</rt></ruby><ruby>很甜<rt>Hěn tián</rt></ruby>。</span> <span class="hint">(Món hôm nay không những tươi mà còn rất ngọt.)</span></div>
+<div class="q-item" id="gram-1"><div><b>Chọn câu đúng:</b></div><div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, true, 'gram-1', '✓ Đúng! 不但 đứng đầu vế 1, 而且 đứng đầu vế 2.')">A. 这家饭店的菜不但好吃，而且很便宜。</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'gram-1', '✗ Sai: 而且 phải đứng đầu vế sau, không đứng chung với 不但 trong một vế.')">B. 这家饭店的菜不但而且好吃，很便宜。</button>
+</div><div class="feedback" style="margin-top:6px;"></div></div>
+</div>
+<div class="gram-intro">
+<div><b>2. 如果……，就…… — nếu……, thì……</b></div>
+<div>Nói điều kiện và kết quả: vế đầu dùng 如果, vế sau dùng 就 đứng trước động từ: <b>如果 + điều kiện，就 + kết quả</b>.</div>
+<div class="gram-ex"><button class="tts-btn" onclick="speak('如果你饿了，就先吃一点儿面包吧。')">🔊</button> <span class="hide-ruby"><ruby>如果<rt>Rú guǒ</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>饿<rt>È</rt></ruby><ruby>了<rt>Le</rt></ruby>，<ruby>就<rt>Jiù</rt></ruby><ruby>先<rt>Xiān</rt></ruby><ruby>吃<rt>Chī</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>面<rt>Miàn</rt></ruby><ruby>包<rt>Bāo</rt></ruby><ruby>吧<rt>Ba</rt></ruby>。</span> <span class="hint">(Nếu bạn đói thì ăn trước một ít bánh mì.)</span></div>
+<div class="gram-ex"><button class="tts-btn" onclick="speak('如果你有时间，我想请你参加我的生日晚会。')">🔊</button> <span class="hide-ruby"><ruby>如果<rt>Rú guǒ</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>有<rt>Yǒu</rt></ruby><ruby>时间<rt>Shí jiān</rt></ruby>，<ruby>我<rt>Wǒ</rt></ruby><ruby>想<rt>Xiǎng</rt></ruby><ruby>请<rt>Qǐng</rt></ruby><ruby>你<rt>Nǐ</rt></ruby><ruby>参<rt>Cān</rt></ruby><ruby>加<rt>Jiā</rt></ruby><ruby>我<rt>Wǒ</rt></ruby><ruby>的<rt>De</rt></ruby><ruby>生日<rt>Shēng rì</rt></ruby><ruby>晚<rt>Wǎn</rt></ruby><ruby>会<rt>Huì</rt></ruby>。</span> <span class="hint">(Nếu bạn có thời gian, tôi muốn mời bạn dự tiệc sinh nhật của tôi.)</span></div>
+<div class="gram-ex"><button class="tts-btn" onclick="speak('如果菜太咸了，就加一点儿水。')">🔊</button> <span class="hide-ruby"><ruby>如果<rt>Rú guǒ</rt></ruby><ruby>菜<rt>Cài</rt></ruby><ruby>太<rt>Tài</rt></ruby><ruby>咸<rt>Xián</rt></ruby><ruby>了<rt>Le</rt></ruby>，<ruby>就<rt>Jiù</rt></ruby><ruby>加<rt>Jiā</rt></ruby><ruby>一点儿<rt>Yí diǎnr</rt></ruby><ruby>水<rt>Shuǐ</rt></ruby>。</span> <span class="hint">(Nếu món quá mặn thì thêm một ít nước.)</span></div>
+<div class="q-item" id="gram-2"><div><b>Chọn câu đúng:</b></div><div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, true, 'gram-2', '✓ Đúng! 就 đứng trước động từ 先吃 ở vế sau.')">A. 如果你饿了，就先吃一点儿面包吧。</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'gram-2', '✗ Sai: 就 phải đứng trước động từ, không đứng sau động từ.')">B. 如果你饿了，先吃就一点儿面包吧。</button>
+</div><div class="feedback" style="margin-top:6px;"></div></div>
+</div>
+</div>
+<div class="card"><h2>🎧 Bài tập 1: Nghe — chọn nghĩa đúng <span class="badge">3 câu</span></h2>
+<div class="sub">Bấm 🔊 để nghe câu tiếng Trung (giọng trình duyệt) rồi chọn nghĩa đúng.</div>
+<div class="q-item" id="lis-1"><div><b>Câu 1:</b> <button class="tts-btn" onclick="speakRate('我们去超市买鸡和牛，还有西瓜和香蕉。', 0.85)">🔊 Nghe</button> <button class="tts-btn" onclick="speakRate('我们去超市买鸡和牛，还有西瓜和香蕉。', 0.6)">🐢 Nghe chậm</button></div>
+<div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, true, 'lis-1', '✓ Chính xác!', '我们去超市买鸡和牛，还有西瓜和香蕉。')">A. Chúng ta đi siêu thị mua thịt gà và thịt bò, còn có dưa hấu và chuối.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-1', '✗ Chưa đúng, nghe lại nhé!')">B. Chúng ta đi siêu thị mua mì ăn liền và bánh ngọt.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-1', '✗ Chưa đúng, nghe lại nhé!')">C. Tôi rất thích ăn kem.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-1', '✗ Chưa đúng, nghe lại nhé!')">D. Bố tôi thích uống bia.</button>
+</div><div class="feedback" style="margin-top:6px;"></div><div class="reveal">Câu vừa nghe: <b>我们去超市买鸡和牛，还有西瓜和香蕉。</b></div></div>
+<div class="q-item" id="lis-2"><div><b>Câu 2:</b> <button class="tts-btn" onclick="speakRate('今天的菜不但好吃，而且很新鲜。', 0.85)">🔊 Nghe</button> <button class="tts-btn" onclick="speakRate('今天的菜不但好吃，而且很新鲜。', 0.6)">🐢 Nghe chậm</button></div>
+<div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-2', '✗ Chưa đúng, nghe lại nhé!')">A. Món hôm nay rất mặn, không ngon.</button>
+<button class="mc-btn" onclick="checkMC(this, true, 'lis-2', '✓ Chính xác!', '今天的菜不但好吃，而且很新鲜。')">B. Món hôm nay không những ngon mà còn rất tươi.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-2', '✗ Chưa đúng, nghe lại nhé!')">C. Món hôm nay không ngon.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-2', '✗ Chưa đúng, nghe lại nhé!')">D. Hôm nay chúng ta ăn đồ mang về.</button>
+</div><div class="feedback" style="margin-top:6px;"></div><div class="reveal">Câu vừa nghe: <b>今天的菜不但好吃，而且很新鲜。</b></div></div>
+<div class="q-item" id="lis-3"><div><b>Câu 3:</b> <button class="tts-btn" onclick="speakRate('我们一边吃饭，一边聊天儿。', 0.85)">🔊 Nghe</button> <button class="tts-btn" onclick="speakRate('我们一边吃饭，一边聊天儿。', 0.6)">🐢 Nghe chậm</button></div>
+<div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-3', '✗ Chưa đúng, nghe lại nhé!')">A. Chúng ta ăn cơm xong mới trò chuyện.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-3', '✗ Chưa đúng, nghe lại nhé!')">B. Chúng ta không ăn cơm.</button>
+<button class="mc-btn" onclick="checkMC(this, true, 'lis-3', '✓ Chính xác!', '我们一边吃饭，一边聊天儿。')">C. Chúng ta vừa ăn cơm vừa trò chuyện.</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'lis-3', '✗ Chưa đúng, nghe lại nhé!')">D. Chúng ta vừa ăn cơm vừa xem ti vi.</button>
+</div><div class="feedback" style="margin-top:6px;"></div><div class="reveal">Câu vừa nghe: <b>我们一边吃饭，一边聊天儿。</b></div></div>
+</div>
+<div class="card"><h2>🔗 Bài tập 2: Ghép cặp từ vựng <span class="badge">8 cặp</span></h2>
+<div class="sub">Chạm 1 ô chữ Hán bên trái rồi chạm 1 ô Pinyin + Nghĩa tương ứng bên phải.</div>
+<div class="match-grid" id="match-board"><div class="match-col" id="match-left"></div><div class="match-col" id="match-right"></div></div>
+<div class="feedback" id="match-feedback" style="margin-top:10px;"></div></div>
+<div class="card"><h2>📖 Bài tập 3: Điền từ vào đoạn văn <span class="badge">6 chỗ trống</span></h2>
+<div class="sub">Chọn từ thích hợp điền vào đoạn văn:</div>
+<div class="cloze-passage" id="cloze-box">
+今天小红来我家吃饭。我<select class="cloze-select" data-ans="先"><option value="">......</option><option>先</option><option>然后</option><option>甜</option><option>干净</option><option>尝</option><option>饱</option></select>去超市买菜，<select class="cloze-select" data-ans="然后"><option value="">......</option><option>先</option><option>然后</option><option>甜</option><option>干净</option><option>尝</option><option>饱</option></select>回家做饭。西瓜很<select class="cloze-select" data-ans="甜"><option value="">......</option><option>先</option><option>然后</option><option>甜</option><option>干净</option><option>尝</option><option>饱</option></select>，菜很新鲜。厨房很<select class="cloze-select" data-ans="干净"><option value="">......</option><option>先</option><option>然后</option><option>甜</option><option>干净</option><option>尝</option><option>饱</option></select>。吃饭的时候，小红<select class="cloze-select" data-ans="尝"><option value="">......</option><option>先</option><option>然后</option><option>甜</option><option>干净</option><option>尝</option><option>饱</option></select>一尝，说很好吃。我们都吃<select class="cloze-select" data-ans="饱"><option value="">......</option><option>先</option><option>然后</option><option>甜</option><option>干净</option><option>尝</option><option>饱</option></select>了。
+</div>
+<div style="margin-top:10px;"><button class="btn-primary" onclick="checkCloze()">Kiểm tra đoạn văn</button> <span class="feedback" id="cloze-fb"></span></div></div>
+<div class="card"><h2>🧩 Bài tập 4: Sắp xếp câu <span class="badge">3 câu</span></h2><div class="sub">Chạm vào từng từ ở khung xám để ghép thành câu hoàn chỉnh:</div><div class="scramble-box" id="scr-1" data-target="这家饭店的菜不但好吃，而且很便宜。">
+<div><b>Câu 1:</b> Món ở nhà hàng này không những ngon mà còn rất rẻ.</div>
+<div class="answer-zone"></div>
+<div class="word-bank" data-words="这家|饭店|的|菜|不但|好吃|，|而且|很|便宜|。"></div>
+<div style="margin-top:6px;"><button class="btn-primary" onclick="checkScramble(this)">Kiểm tra câu</button> <button class="btn-sm" onclick="resetScramble(this)">Làm lại</button> <span class="feedback"></span></div>
+</div><div class="scramble-box" id="scr-2" data-target="如果你饿了，就先吃一点儿面包吧。">
+<div><b>Câu 2:</b> Nếu bạn đói thì ăn trước một ít bánh mì.</div>
+<div class="answer-zone"></div>
+<div class="word-bank" data-words="如果|你|饿|了|，|就|先|吃|一点儿|面包|吧|。"></div>
+<div style="margin-top:6px;"><button class="btn-primary" onclick="checkScramble(this)">Kiểm tra câu</button> <button class="btn-sm" onclick="resetScramble(this)">Làm lại</button> <span class="feedback"></span></div>
+</div><div class="scramble-box" id="scr-3" data-target="我们一边吃饭，一边聊天儿。">
+<div><b>Câu 3:</b> Chúng ta vừa ăn cơm vừa trò chuyện.</div>
+<div class="answer-zone"></div>
+<div class="word-bank" data-words="我们|一边|吃饭|，|一边|聊天儿|。"></div>
+<div style="margin-top:6px;"><button class="btn-primary" onclick="checkScramble(this)">Kiểm tra câu</button> <button class="btn-sm" onclick="resetScramble(this)">Làm lại</button> <span class="feedback"></span></div>
+</div></div>
+<div class="card"><h2>📚 Bài tập 5: Đọc hiểu đoạn văn “我们家的晚饭” <span class="badge">3 câu</span></h2>
+<div class="sub">Đọc đoạn văn ở trên rồi chọn đáp án đúng:</div>
+<div class="q-item" id="read-1"><div><b>1. 今天的菜怎么样？</b> (Món hôm nay thế nào?)</div><div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, true, 'read-1', '✓ Đúng! 今天的菜不但好吃，而且很新鲜。')">A. 不但好吃，而且很新鲜</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-1', '✗ Sai: đoạn văn nói菜不但好吃，而且很新鲜。')">B. 很咸，不好吃</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-1', '✗ Sai: đoạn văn nói菜不但好吃，而且很新鲜。')">C. 不新鲜</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-1', '✗ Sai: đoạn văn nói菜不但好吃，而且很新鲜。')">D. 很甜，可是很咸</button>
+</div><div class="feedback" style="margin-top:6px;"></div></div>
+<div class="q-item" id="read-2"><div><b>2. 冰箱里还有什么？</b> (Trong tủ lạnh còn gì?)</div><div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, false, 'read-2', '✗ Sai: 冰箱里还有冰激凌。')">A. 方便面</button>
+<button class="mc-btn" onclick="checkMC(this, true, 'read-2', '✓ Đúng! 冰箱里还有冰激凌。')">B. 冰激凌</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-2', '✗ Sai: 冰箱里还有冰激凌。')">C. 糖</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-2', '✗ Sai: 冰箱里还有冰激凌。')">D. 筷子</button>
+</div><div class="feedback" style="margin-top:6px;"></div></div>
+<div class="q-item" id="read-3"><div><b>3. 吃完饭，他们吃什么？</b> (Ăn cơm xong, họ ăn gì?)</div><div class="mc-options">
+<button class="mc-btn" onclick="checkMC(this, false, 'read-3', '✗ Sai: 吃完饭，他们吃蛋糕或者冰激凌。')">A. 米饭</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-3', '✗ Sai: 吃完饭，他们吃蛋糕或者冰激凌。')">B. 方便面</button>
+<button class="mc-btn" onclick="checkMC(this, true, 'read-3', '✓ Đúng! 吃完饭，他们吃蛋糕或者冰激凌。')">C. 蛋糕或者冰激凌</button>
+<button class="mc-btn" onclick="checkMC(this, false, 'read-3', '✗ Sai: 吃完饭，他们吃蛋糕或者冰激凌。')">D. 水果</button>
+</div><div class="feedback" style="margin-top:6px;"></div></div>
+</div>
+<div class="card"><h2>✅ Tổng kết bài <span class="badge">đáp án</span></h2>
+<p>Tiến độ của bài này: <b id="sum-score">0 / 63</b> (50 từ đã học + 13 bài tập). Tiến độ lưu trên trình duyệt này — học dở hôm nay, mai mở lại vẫn tiếp tục được.</p>
+<p><b>Câu sai (nếu có) sẽ gom ở đây:</b></p>
+<ul id="wrong-list"><li>Chưa có câu sai nào — anh làm đến đâu, câu sai sẽ tự gom vào đây.</li></ul>
+<details><summary>Xem đáp án tất cả bài tập</summary>
+<p><b>Bài tập 1 (Nghe):</b> 1. A · 2. B · 3. C</p>
+<p><b>Bài tập 2 (Ghép cặp):</b> 鸡 — jī, thịt gà · 啤酒 — píjiǔ, bia · 筷子 — kuàizi, đũa · 菜单 — càidān, thực đơn · 尝 — cháng, nếm · 新鲜 — xīnxiān, tươi mới · 请客 — qǐngkè, mời cơm · 外卖 — wàimài, đồ ăn mang về</p>
+<p><b>Bài tập 3 (Điền từ):</b> 先 → 然后 → 甜 → 干净 → 尝 → 饱</p>
+<p><b>Bài tập 4 (Xếp câu):</b> 1. 这家饭店的菜不但好吃，而且很便宜。 2. 如果你饿了，就先吃一点儿面包吧。 3. 我们一边吃饭，一边聊天儿。</p>
+<p><b>Bài tập 5 (Đọc hiểu):</b> 1. A — 不但好吃，而且很新鲜 · 2. B — 冰激凌 · 3. C — 蛋糕或者冰激凌</p>
+<p><b>Ngữ pháp:</b> 1. A · 2. A</p>
+</details>
+<p style="margin-top:12px;"><a href="../index.html">← Về trang chủ HSK 3.0</a> · <a href="index.html">← Về Level 3</a></p>
+</div>
+<div class="footer">HSK 3.0 · Level 3 · Bài 2 “Bữa cơm nhà” — Từ vựng &amp; ngữ pháp theo syllabus HSK 3.0 (chinesetest.cn, qua profesorm/hsk30, CC BY 4.0). Âm thanh hiện tại là giọng trình duyệt tạm thời, sẽ thay bằng ElevenLabs khi có credit.</div>
+</div>
+
+<script src="../assets/hanzi-writer.min.js"></script>
+<script>
+var LS_KEY = 'hsk30-L3-Bai-02';
+var TOTAL_TASKS = 63;
+var ITEM_INFO = {"lis-1": ["Nghe câu 1", "A — Đi siêu thị mua thịt gà, thịt bò, dưa hấu và chuối"], "lis-2": ["Nghe câu 2", "B — Món hôm nay không những ngon mà còn rất tươi"], "lis-3": ["Nghe câu 3", "C — Vừa ăn cơm vừa trò chuyện"], "match": ["Ghép cặp từ vựng", "8 cặp đúng"], "gram-1": ["Ngữ pháp 1 (不但……，而且……)", "A — 这家饭店的菜不但好吃，而且很便宜。"], "gram-2": ["Ngữ pháp 2 (如果……，就……)", "A — 如果你饿了，就先吃一点儿面包吧。"], "cloze-task": ["Điền từ vào đoạn văn", "先 → 然后 → 甜 → 干净 → 尝 → 饱"], "scr-1": ["Xếp câu 1", "这家饭店的菜不但好吃，而且很便宜。"], "scr-2": ["Xếp câu 2", "如果你饿了，就先吃一点儿面包吧。"], "scr-3": ["Xếp câu 3", "我们一边吃饭，一边聊天儿。"], "read-1": ["Đọc hiểu 1", "A — 不但好吃，而且很新鲜"], "read-2": ["Đọc hiểu 2", "B — 冰激凌"], "read-3": ["Đọc hiểu 3", "C — 蛋糕或者冰激凌"]};
+var WORDS_FLASH = [{"w": "鸡", "py": "jī", "m": "gà (thịt gà)"}, {"w": "牛", "py": "niú", "m": "bò (thịt bò)"}, {"w": "蛋糕", "py": "dàngāo", "m": "bánh ngọt"}, {"w": "方便面", "py": "fāngbiànmiàn", "m": "mì ăn liền"}, {"w": "香蕉", "py": "xiāngjiāo", "m": "chuối"}, {"w": "西瓜", "py": "xīguā", "m": "dưa hấu"}, {"w": "冰激凌", "py": "bīngjīlíng", "m": "kem"}, {"w": "糖", "py": "táng", "m": "đường, kẹo"}, {"w": "酒", "py": "jiǔ", "m": "rượu"}, {"w": "啤酒", "py": "píjiǔ", "m": "bia"}, {"w": "矿泉水", "py": "kuàngquánshuǐ", "m": "nước khoáng"}, {"w": "饮料", "py": "yǐnliào", "m": "đồ uống"}, {"w": "冰", "py": "bīng", "m": "đá, băng (đá trong đồ uống)"}, {"w": "筷子", "py": "kuàizi", "m": "đũa"}, {"w": "碗", "py": "wǎn", "m": "bát"}, {"w": "盘子", "py": "pánzi", "m": "đĩa"}, {"w": "勺子", "py": "sháozi", "m": "thìa, muỗng"}, {"w": "瓶子", "py": "píngzi", "m": "chai, lọ"}, {"w": "菜单", "py": "càidān", "m": "thực đơn"}, {"w": "冰箱", "py": "bīngxiāng", "m": "tủ lạnh"}, {"w": "电", "py": "diàn", "m": "điện (bếp điện, nấu ăn bằng điện)"}, {"w": "放", "py": "fàng", "m": "đặt, để (đặt đồ ăn lên bàn)"}, {"w": "加", "py": "jiā", "m": "thêm (thêm món ăn, thêm đồ)"}, {"w": "打扫", "py": "dǎsǎo", "m": "quét dọn (dọn bàn ăn, dọn bếp)"}, {"w": "干净", "py": "gānjìng", "m": "sạch sẽ"}, {"w": "饿", "py": "è", "m": "đói"}, {"w": "饱", "py": "bǎo", "m": "no (ăn no)"}, {"w": "渴", "py": "kě", "m": "khát"}, {"w": "甜", "py": "tián", "m": "ngọt"}, {"w": "新鲜", "py": "xīnxiān", "m": "tươi mới"}, {"w": "特别", "py": "tèbié", "m": "đặc biệt"}, {"w": "挺", "py": "tǐng", "m": "khá, rất"}, {"w": "尝", "py": "cháng", "m": "nếm"}, {"w": "好像", "py": "hǎoxiàng", "m": "dường như"}, {"w": "怎样", "py": "zěnyàng", "m": "thế nào"}, {"w": "一般", "py": "yìbān", "m": "thông thường, bình thường"}, {"w": "其实", "py": "qíshí", "m": "thực ra"}, {"w": "请客", "py": "qǐngkè", "m": "mời cơm"}, {"w": "外卖", "py": "wàimài", "m": "đồ ăn mang về"}, {"w": "先", "py": "xiān", "m": "trước tiên"}, {"w": "然后", "py": "ránhòu", "m": "sau đó"}, {"w": "如果", "py": "rúguǒ", "m": "nếu"}, {"w": "不但", "py": "búdàn", "m": "không những"}, {"w": "可是", "py": "kěshì", "m": "nhưng mà"}, {"w": "或者", "py": "huòzhě", "m": "hoặc là"}, {"w": "不用", "py": "búyòng", "m": "không cần"}, {"w": "不行", "py": "bùxíng", "m": "không được"}, {"w": "大概", "py": "dàgài", "m": "có lẽ, khoảng"}, {"w": "怎么办", "py": "zěnme bàn", "m": "làm sao bây giờ"}, {"w": "一边", "py": "yìbiān", "m": "vừa… vừa…; một bên"}];
+var MATCH_DATA = [{"zh": "鸡", "py": "jī — thịt gà"}, {"zh": "啤酒", "py": "píjiǔ — bia"}, {"zh": "筷子", "py": "kuàizi — đũa"}, {"zh": "菜单", "py": "càidān — thực đơn"}, {"zh": "尝", "py": "cháng — nếm"}, {"zh": "新鲜", "py": "xīnxiān — tươi mới"}, {"zh": "请客", "py": "qǐngkè — mời cơm"}, {"zh": "外卖", "py": "wàimài — đồ ăn mang về"}];
+var WORD_CHARS = [["鸡"], ["牛"], ["蛋", "糕"], ["方", "便", "面"], ["香", "蕉"], ["西", "瓜"], ["冰", "激", "凌"], ["糖"], ["酒"], ["啤", "酒"], ["矿", "泉", "水"], ["饮", "料"], ["冰"], ["筷", "子"], ["碗"], ["盘", "子"], ["勺", "子"], ["瓶", "子"], ["菜", "单"], ["冰", "箱"], ["电"], ["放"], ["加"], ["打", "扫"], ["干", "净"], ["饿"], ["饱"], ["渴"], ["甜"], ["新", "鲜"], ["特", "别"], ["挺"], ["尝"], ["好", "像"], ["怎", "样"], ["一", "般"], ["其", "实"], ["请", "客"], ["外", "卖"], ["先"], ["然", "后"], ["如", "果"], ["不", "但"], ["可", "是"], ["或", "者"], ["不", "用"], ["不", "行"], ["大", "概"], ["怎", "么", "办"], ["一", "边"]];
+var DLG_TEXTS = ["小红，今天你来我家吃饭，我请客！", "太好了！你会做饭吗？", "会一点儿。今天我们不吃外卖，我自己做饭。", "你饿了吗？我有点儿饿了。", "我也很饿。我们先去买菜，然后回家做饭。", "好。我们去超市买鸡和牛，还有西瓜和香蕉。", "超市的菜新鲜吗？", "很新鲜，而且很便宜。", "那我们买一点儿鸡和牛，再买一个西瓜。", "好。西瓜很甜，夏天吃西瓜最好。再买一点儿糖和饮料，家里没有饮料了。", "买矿泉水还是啤酒？", "买矿泉水吧。我不喝酒，可是爸爸喜欢喝啤酒。", "那就买一瓶矿泉水，再买一瓶啤酒给叔叔。瓶子别扔，回家可以再用。", "饮料里要加冰吗？夏天喝冰饮料很好。", "好，加一点儿冰。哦，冰箱里还有冰激凌和蛋糕。", "冰激凌！我很喜欢吃冰激凌。", "我知道。先吃饭，然后再吃冰激凌。", "回家了。你先坐，我去做饭。", "我帮你吧。先把菜放在桌子上。", "好。筷子、碗、盘子和勺子都在厨房里。", "我去拿。你用电做饭吗？", "对，我用电饭锅做饭，很方便。", "厨房很干净，你常常打扫吗？", "对，我每天都打扫厨房。", "这个菜怎么做？", "先放一点儿油，然后放鸡，再加一点儿糖。", "闻起来很香！你尝一尝，味道怎样？", "嗯，挺好吃的，味道特别好。", "可是有一点儿咸，怎么办？", "不用着急，加一点儿水就好了。", "好。吃饭了！我们一边吃饭，一边聊天儿。", "今天的菜不但好吃，而且很新鲜。", "如果你喜欢，就多吃一点儿。", "我已经吃饱了，真的吃不下了。", "那喝一点儿水吧。你渴了吗？", "有一点儿渴。谢谢！", "吃完饭，我们吃蛋糕或者吃方便面？", "不行，方便面不健康。我们吃蛋糕吧。", "好。其实蛋糕是我妈妈做的，很甜，很好吃。", "你妈妈做的蛋糕一般都很甜吗？", "一般都很甜。哦，好像有人来了，是爸爸。", "叔叔好！今天的饭大概几点吃？", "大概六点半。明天我们去饭店，你先看菜单，想吃什么？", "谢谢！今天的晚饭真好，我很开心。", "下次你再来，我还请客！"];
+var READ_TEXTS = ["今天晚上，小红来我家吃饭，我请客。下午，我先去超市买菜，然后回家做饭。", "超市的菜很新鲜。鸡和牛都很好，还有西瓜、香蕉、糖和饮料。我买了一瓶矿泉水和一瓶啤酒，还买了一个西瓜。西瓜很甜，夏天吃西瓜最好。", "回家以后，我把菜放在桌子上。筷子、碗、盘子和勺子都在厨房里。厨房很干净，我每天都打扫厨房。我用电饭锅做饭，很方便。", "小红来的时候，我正在做饭。她问我：“这个菜怎么做？”我说：“先放一点儿油，然后放鸡，再加一点儿糖。”她尝一尝，说：“味道怎样？挺好吃的，味道特别好！”", "可是菜有一点儿咸，怎么办？小红说：“不用着急，加一点儿水就好了。”我们一边吃饭，一边聊天儿。今天的菜不但好吃，而且很新鲜。", "我们都饿了，吃了很多饭。小红说她已经吃饱了，真的吃不下了。我问她渴不渴，她说有一点儿渴，就喝了一点儿水。", "吃完饭，我们吃蛋糕或者吃冰激凌？小红说不行，方便面不健康。其实蛋糕是我妈妈做的，一般都很甜。冰箱里还有冰激凌，饮料里可以加一点儿冰。", "今天的晚饭大概六点半吃。我们吃得很高兴。小红说：“今天的晚饭真好，下次我还来，你还请客！”如果明天有时间，我们就一起去饭店吃饭，先看菜单，再点菜。"];
+var state = { done: {}, wrong: {}, learned: [], flashIdx: 0 };
+try { var raw = localStorage.getItem(LS_KEY); if (raw) { var p = JSON.parse(raw); for (var k in p) state[k] = p[k]; } } catch (e) {}
+if (!Array.isArray(state.learned)) state.learned = [];
+function save() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+function doneCount() { return Object.keys(state.done).length; }
+function updateProgress() {
+  var d = doneCount();
+  document.getElementById('prog-fill').style.width = Math.min(100, Math.round(d / TOTAL_TASKS * 100)) + '%';
+  document.getElementById('prog-text').textContent = d + ' / ' + TOTAL_TASKS;
+  var sc = document.getElementById('sum-score'); if (sc) sc.textContent = d + ' / ' + TOTAL_TASKS;
+}
+function renderSummary() {
+  var ul = document.getElementById('wrong-list'); if (!ul) return;
+  var ids = Object.keys(state.wrong);
+  if (!ids.length) { ul.innerHTML = '<li>Chưa có câu sai nào — anh làm đến đâu, câu sai sẽ tự gom vào đây.</li>'; return; }
+  ul.innerHTML = ids.map(function (id) { var inf = ITEM_INFO[id] || [id, '']; return '<li>' + inf[0] + ' → đáp án: <b>' + inf[1] + '</b></li>'; }).join('');
+}
+function markDone(id) { state.done[id] = true; delete state.wrong[id]; save(); updateProgress(); renderSummary(); }
+function recordWrong(id) { if (!state.done[id]) state.wrong[id] = true; save(); renderSummary(); }
+function resetAll() { if (!confirm('Xoá toàn bộ tiến độ đã lưu và làm lại từ đầu?')) return; try { localStorage.removeItem(LS_KEY); } catch (e) {} location.reload(); }
+// ---------- TTS tam bang giong trinh duyet ----------
+var muted = false;
+function pickZhVoice() {
+  var vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+  for (var i = 0; i < vs.length; i++) if ((vs[i].lang || '').toLowerCase().indexOf('zh') === 0) return vs[i];
+  return null;
+}
+function speakRate(text, rate) {
+  if (!window.speechSynthesis || muted) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = rate || 0.85;
+  var v = pickZhVoice(); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function speak(text) { speakRate(text, 0.85); }
+function toggleMute() {
+  muted = !muted;
+  var b = document.getElementById('mute-toggle-btn');
+  b.textContent = muted ? '🔇' : '🔊'; b.classList.toggle('muted', muted);
+  if (muted && window.speechSynthesis) speechSynthesis.cancel();
+}
+function speakSeq(texts, rate, idx) {
+  if (muted || !window.speechSynthesis) return;
+  idx = idx || 0; if (idx >= texts.length) return;
+  speechSynthesis.cancel();
+  var u = new SpeechSynthesisUtterance(texts[idx]);
+  u.lang = 'zh-CN'; u.rate = rate || 0.85;
+  var v = pickZhVoice(); if (v) u.voice = v;
+  u.onend = function () { speakSeq(texts, rate, idx + 1); };
+  speechSynthesis.speak(u);
+}
+function speakAllDlg() { speakSeq(DLG_TEXTS, 0.85); }
+function speakAllRead() { speakSeq(READ_TEXTS, 0.85); }
+// ---------- Pinyin / Dich bat-tat ----------
+function toggleDlgPinyin() {
+  var on = document.querySelectorAll('[data-dlg].hide-ruby').length > 0;
+  document.querySelectorAll('[data-dlg]').forEach(function (el) { el.classList.toggle('hide-ruby', !on); });
+  document.getElementById('dlg-py-btn').textContent = 'Pinyin: ' + (on ? 'bật' : 'tắt');
+}
+function toggleDlgVi() {
+  var els = document.querySelectorAll('.dlg-vi');
+  var hidden = els.length && els[0].classList.contains('hidden');
+  els.forEach(function (el) { el.classList.toggle('hidden', !hidden); });
+  document.getElementById('dlg-vi-btn').textContent = 'Dịch: ' + (hidden ? 'bật' : 'tắt');
+}
+function toggleReadPinyin() {
+  var on = document.querySelectorAll('[data-read].hide-ruby').length > 0;
+  document.querySelectorAll('[data-read]').forEach(function (el) { el.classList.toggle('hide-ruby', !on); });
+  document.getElementById('read-py-btn').textContent = 'Pinyin: ' + (on ? 'bật' : 'tắt');
+}
+function toggleReadVi() {
+  var els = document.querySelectorAll('.read-vi');
+  var hidden = els.length && els[0].classList.contains('hidden');
+  els.forEach(function (el) { el.classList.toggle('hidden', !hidden); });
+  document.getElementById('read-vi-btn').textContent = 'Dịch: ' + (hidden ? 'bật' : 'tắt');
+}
+// ---------- Hoc tu (50 tu) ----------
+function refreshLearnButtons() {
+  WORDS_FLASH.forEach(function (w, i) {
+    var b = document.getElementById('learn-' + i); if (!b) return;
+    var known = state.learned.indexOf(i) >= 0;
+    b.textContent = known ? '✓ Đã học từ này' : '☐ Đã học từ này';
+    b.classList.toggle('learned', known);
+  });
+  var c = document.getElementById('flash-count'); if (c) c.textContent = 'Đã học: ' + state.learned.length + ' / 50 từ';
+}
+function toggleLearn(i) {
+  var k = state.learned.indexOf(i);
+  if (k >= 0) { state.learned.splice(k, 1); delete state.done['word-' + i]; }
+  else { state.learned.push(i); markDone('word-' + i); refreshLearnButtons(); return; }
+  save(); updateProgress(); refreshLearnButtons();
+}
+function flashRender() {
+  var i = state.flashIdx || 0;
+  var w = WORDS_FLASH[i];
+  var card = document.getElementById('flash-card'); card.classList.remove('flipped');
+  document.getElementById('flash-front').innerHTML = '<div class="flash-hanzi">' + w.w + '</div><div class="flash-sub">' + w.py + '</div><div class="flash-sub">Chạm để lật xem nghĩa</div>';
+  document.getElementById('flash-back').innerHTML = '<div class="flash-meaning">' + w.m + '</div><div class="flash-sub">' + w.w + ' · ' + w.py + '</div>';
+  refreshLearnButtons();
+}
+function flashFlip() { document.getElementById('flash-card').classList.toggle('flipped'); }
+function flashNext() { state.flashIdx = ((state.flashIdx || 0) + 1) % WORDS_FLASH.length; save(); flashRender(); }
+function flashPrev() { state.flashIdx = ((state.flashIdx || 0) - 1 + WORDS_FLASH.length) % WORDS_FLASH.length; save(); flashRender(); }
+function flashKnown() {
+  var i = state.flashIdx || 0;
+  if (state.learned.indexOf(i) < 0) { state.learned.push(i); markDone('word-' + i); }
+  refreshLearnButtons(); flashNext();
+}
+// ---------- Trac nghiem ----------
+function checkMC(btn, isCorrect, taskId, expl, speakText) {
+  var box = btn.closest('.q-item');
+  var btns = box.querySelectorAll('.mc-btn');
+  btns.forEach(function (b) { b.disabled = false; });
+  var fb = box.querySelector('.feedback');
+  if (isCorrect) {
+    btn.classList.add('correct');
+    btns.forEach(function (b) { if (b !== btn) b.disabled = true; });
+    if (fb) { fb.textContent = expl; fb.className = 'feedback ok'; }
+    var rv = box.querySelector('.reveal'); if (rv) rv.style.display = 'block';
+    markDone(taskId);
+    if (speakText) speak(speakText);
+  } else {
+    btn.classList.add('wrong'); btn.disabled = true;
+    if (fb) { fb.textContent = expl; fb.className = 'feedback err'; }
+    recordWrong(taskId);
+  }
+}
+// ---------- Ghep cap ----------
+var matchSel = null, matchDone = 0;
+function buildMatch() {
+  var left = document.getElementById('match-left'), right = document.getElementById('match-right');
+  var rights = MATCH_DATA.slice();
+  for (var i = rights.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = rights[i]; rights[i] = rights[j]; rights[j] = t; }
+  MATCH_DATA.forEach(function (m, i) {
+    var d = document.createElement('div'); d.className = 'match-card'; d.textContent = m.zh; d.dataset.k = i;
+    d.onclick = function () { matchPick(d, 'l'); }; left.appendChild(d);
+  });
+  rights.forEach(function (m) {
+    var idx = MATCH_DATA.indexOf(m);
+    var d = document.createElement('div'); d.className = 'match-card'; d.textContent = m.py; d.dataset.k = idx;
+    d.onclick = function () { matchPick(d, 'r'); }; right.appendChild(d);
+  });
+}
+function matchPick(el, side) {
+  if (el.classList.contains('matched')) return;
+  if (matchSel && matchSel.el === el) { el.classList.remove('selected'); matchSel = null; return; }
+  if (!matchSel) { matchSel = { el: el, side: side }; el.classList.add('selected'); return; }
+  if (matchSel.side === side) { matchSel.el.classList.remove('selected'); matchSel = { el: el, side: side }; el.classList.add('selected'); return; }
+  if (matchSel.el.dataset.k === el.dataset.k) {
+    matchSel.el.classList.add('matched'); matchSel.el.classList.remove('selected');
+    el.classList.add('matched');
+    matchDone++;
+    var fb = document.getElementById('match-feedback');
+    fb.textContent = '✓ Đúng ' + matchDone + ' / 8 cặp'; fb.className = 'feedback ok';
+    speak(MATCH_DATA[el.dataset.k].zh);
+    if (matchDone >= 8) markDone('match');
+  } else {
+    el.classList.add('wrong-flash');
+    setTimeout(function () { el.classList.remove('wrong-flash'); }, 500);
+    var fb2 = document.getElementById('match-feedback');
+    fb2.textContent = '✗ Chưa đúng, thử lại nhé!'; fb2.className = 'feedback err';
+    recordWrong('match');
+  }
+  matchSel = null;
+}
+// ---------- Dien tu ----------
+function checkCloze() {
+  var sels = document.querySelectorAll('#cloze-box .cloze-select');
+  var ok = true, vals = [];
+  sels.forEach(function (s) {
+    var good = s.value === s.dataset.ans;
+    s.style.color = good ? '#15803d' : '#b91c1c';
+    if (!good) ok = false; vals.push(s.value || '......');
+  });
+  var fb = document.getElementById('cloze-fb');
+  if (ok) { fb.textContent = '✓ Chuẩn hết! 先 → 然后 → 甜 → 干净 → 尝 → 饱'; fb.className = 'feedback ok'; markDone('cloze-task'); }
+  else { fb.textContent = '✗ Còn chỗ chưa đúng — xem lại nhé! (' + vals.join(' · ') + ')'; fb.className = 'feedback err'; recordWrong('cloze-task'); }
+}
+// ---------- Xep cau ----------
+document.querySelectorAll('.scramble-box').forEach(function (box) {
+  var bank = box.querySelector('.word-bank');
+  var words = bank.dataset.words.split('|');
+  words.forEach(function (w) {
+    var t = document.createElement('span'); t.className = 'tile'; t.textContent = w;
+    t.onclick = function () { box.querySelector('.answer-zone').appendChild(t); };
+    bank.appendChild(t);
+  });
+  box.querySelector('.answer-zone').addEventListener('click', function (e) {
+    if (e.target.classList.contains('tile')) bank.appendChild(e.target);
+  });
+});
+function checkScramble(btn) {
+  var box = btn.closest('.scramble-box');
+  var got = Array.prototype.map.call(box.querySelectorAll('.answer-zone .tile'), function (t) { return t.textContent; }).join('');
+  var fb = box.querySelector('.feedback');
+  if (got === box.dataset.target) { fb.textContent = '✓ Chuẩn ngữ pháp!'; fb.className = 'feedback ok'; markDone(box.id); speak(box.dataset.target); }
+  else { fb.textContent = '✗ Chưa đúng — câu đúng là: ' + box.dataset.target; fb.className = 'feedback err'; recordWrong(box.id); }
+}
+function resetScramble(btn) {
+  var box = btn.closest('.scramble-box');
+  var bank = box.querySelector('.word-bank'), zone = box.querySelector('.answer-zone');
+  while (zone.firstChild) bank.appendChild(zone.firstChild);
+  box.querySelector('.feedback').textContent = '';
+}
+// ---------- HanziWriter (offline, du lieu local) ----------
+var strokeWriters = {};
+function strokeBoxId(i) { return 'stroke-' + i; }
+function getWriter(i, ch, mode, statusEl, btn) {
+  var box = document.getElementById(strokeBoxId(i));
+  var key = i + ':' + ch;
+  if (strokeWriters[key]) return strokeWriters[key];
+  var w = HanziWriter.create(box, ch, {
+    width: 140, height: 140, padding: 8, showOutline: true, strokeAnimationSpeed: 1.2,
+    delayBetweenStrokes: 250,
+    charDataLoader: function (c) { return fetch('../assets/hanzi-data/' + encodeURIComponent(c) + '.json').then(function (r) { return r.json(); }); }
+  });
+  strokeWriters[key] = w; return w;
+}
+function setStrokeChar(i, j, btn) {
+  var btns = btn.parentElement.querySelectorAll('.btn-sm');
+  btns.forEach(function (b) { b.classList.remove('active'); }); btn.classList.add('active');
+  var box = document.getElementById(strokeBoxId(i));
+  box.innerHTML = '';
+  Object.keys(strokeWriters).forEach(function (k) { if (k.indexOf(i + ':') === 0) delete strokeWriters[k]; });
+  var statusEl = document.getElementById('status-' + i);
+  statusEl.textContent = 'Bấm “Xem nét” để chạy nét mẫu';
+  var modeBtn = box.parentElement.querySelectorAll('.stroke-controls')[1].querySelector('.active');
+  if (modeBtn) modeBtn.click();
+}
+function setStrokeMode(i, mode, btn) {
+  var ctrls = btn.parentElement.querySelectorAll('.btn-sm');
+  ctrls.forEach(function (b) { b.classList.remove('active'); }); btn.classList.add('active');
+  var ch = WORD_CHARS[i][0];
+  var activeCharBtn = document.querySelector('#w' + i + ' .stroke-controls .btn-sm.active');
+  // tim chu dang chon: nut co class active trong hang chon chu (hang dau)
+  var charBtns = document.querySelectorAll('#w' + i + ' .stroke-controls');
+  if (charBtns.length) {
+    var bs = charBtns[0].querySelectorAll('.btn-sm');
+    bs.forEach(function (b, k) { if (b.classList.contains('active')) ch = WORD_CHARS[i][k]; });
+  }
+  var box = document.getElementById(strokeBoxId(i));
+  var statusEl = document.getElementById('status-' + i);
+  var w = getWriter(i, ch, mode, statusEl, btn);
+  box.classList.toggle('quiz-active', mode === 'quiz');
+  if (mode === 'anim') { statusEl.textContent = 'Đang chạy nét mẫu'; statusEl.style.color = '#2563eb'; w.animateCharacter({ onComplete: function () { statusEl.textContent = 'Đã chạy xong nét mẫu'; } }); }
+  else {
+    statusEl.textContent = 'Viết theo nét mẫu vào ô'; statusEl.style.color = '#2563eb';
+    w.quiz({ onComplete: function (s) { statusEl.style.color = '#15803d'; statusEl.textContent = '🎉 Tuyệt vời! (Sai ' + s.totalMistakes + ' lần) - Bấm Xem nét để xem lại'; speak(ch); } });
+  }
+}
+// ---------- Khoi tao ----------
+(function init() {
+  // khoi phuc trang thai tu da hoc
+  state.learned.forEach(function (i) { state.done['word-' + i] = true; });
+  save(); updateProgress(); renderSummary(); refreshLearnButtons(); flashRender(); buildMatch();
+  if (window.speechSynthesis) speechSynthesis.getVoices();
+})();
+</script>
+</body>
+</html>
