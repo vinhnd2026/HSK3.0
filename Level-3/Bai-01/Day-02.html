@@ -245,6 +245,13 @@ img, svg { max-width: 100%; }
 textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
 .sample{display:none;margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 12px;font-size:15px}
 .q-item input[type=text]{padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
+
+/* --- Đoạn đọc: chip Pinyin/Dịch gọn, mặc định ẩn cả hai --- */
+.passage-chips{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.reading-zh.hide-ruby .read-para-text{line-height:1.8}
+.read-para-text ruby rt{font-size:.52em;color:#2563eb;font-weight:400}
+.passage-trans{margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1}
+.passage-trans[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -753,7 +760,7 @@ textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;
 <div class="reading-box">
 <div class="reading-zh hide-ruby">
 <section class="read-para">
-<div class="read-para-head"><button class="tts-btn" onclick="playChunked('read', 0.88, 0, 2)">🔊 Nghe đoạn này</button></div>
+<div class="read-para-head"><button class="tts-btn" onclick="playChunked('read', 0.88, 0, 2)">🔊 Nghe đoạn này</button><span class="q-chips passage-chips"><button type="button" class="q-chip" onclick="togglePassagePinyin(this)">Pinyin</button><button type="button" class="q-chip" onclick="togglePassageTrans(this)">Dịch</button></span></div>
 <p class="read-para-text"><ruby>我<rt>Wǒ</rt></ruby><ruby>叫<rt>jiào</rt></ruby><ruby>刘<rt>Liú</rt></ruby><ruby>丽<rt>Lì</rt></ruby>，<ruby>今<rt>jīn</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>十<rt>shí</rt></ruby><ruby>四<rt>sì</rt></ruby><ruby>岁<rt>suì</rt></ruby>。<ruby>我<rt>Wǒ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>爱<rt>ài</rt></ruby><ruby>人<rt>ren</rt></ruby><ruby>王<rt>Wáng</rt></ruby><ruby>强<rt>Qiáng</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>十<rt>shí</rt></ruby><ruby>六<rt>liù</rt></ruby><ruby>岁<rt>suì</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>结<rt>jié</rt></ruby><ruby>婚<rt>hūn</rt></ruby><ruby>十<rt>shí</rt></ruby><ruby>年<rt>nián</rt></ruby><ruby>了<rt>le</rt></ruby>。 <ruby>小<rt>Xiǎo</rt></ruby><ruby>雨<rt>yǔ</rt></ruby><ruby>八<rt>bā</rt></ruby><ruby>岁<rt>suì</rt></ruby>，<ruby>在<rt>zài</rt></ruby><ruby>北<rt>Běi</rt></ruby><ruby>京<rt>jīng</rt></ruby><ruby>出<rt>chū</rt></ruby><ruby>生<rt>shēng</rt></ruby>，<ruby>也<rt>yě</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>北<rt>Běi</rt></ruby><ruby>京<rt>jīng</rt></ruby><ruby>长<rt>zhǎng</rt></ruby><ruby>大<rt>dà</rt></ruby>。<ruby>她<rt>Tā</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>聪<rt>cōng</rt></ruby><ruby>明<rt>míng</rt></ruby>，<ruby>很<rt>hěn</rt></ruby><ruby>热<rt>rè</rt></ruby><ruby>情<rt>qíng</rt></ruby>，<ruby>懂<rt>dǒng</rt></ruby><ruby>得<rt>de</rt></ruby><ruby>照<rt>zhào</rt></ruby><ruby>顾<rt>gù</rt></ruby><ruby>奶<rt>nǎi</rt></ruby><ruby>奶<rt>nai</rt></ruby>。 <ruby>奶<rt>Nǎi</rt></ruby><ruby>奶<rt>nai</rt></ruby><ruby>六<rt>liù</rt></ruby><ruby>十<rt>shí</rt></ruby><ruby>八<rt>bā</rt></ruby><ruby>岁<rt>suì</rt></ruby>，<ruby>是<rt>shì</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>里<rt>li</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>人<rt>rén</rt></ruby>。<ruby>除<rt>Chú</rt></ruby><ruby>了<rt>le</rt></ruby><ruby>奶<rt>nǎi</rt></ruby><ruby>奶<rt>nai</rt></ruby><ruby>以<rt>yǐ</rt></ruby><ruby>外<rt>wài</rt></ruby>，<ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>三<rt>sān</rt></ruby><ruby>个<rt>ge</rt></ruby><ruby>人<rt>rén</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>七<rt>qī</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>床<rt>chuáng</rt></ruby>，<ruby>奶<rt>nǎi</rt></ruby><ruby>奶<rt>nai</rt></ruby><ruby>六<rt>liù</rt></ruby><ruby>点<rt>diǎn</rt></ruby><ruby>起<rt>qǐ</rt></ruby><ruby>床<rt>chuáng</rt></ruby>。</p>
 </section>
 </div>
@@ -761,8 +768,6 @@ textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;
 <button class="tts-btn dlg-play-btn" id="chunk-play-read" onclick="toggleChunkPlay('read')" title="Nghe / Tạm dừng">▶️</button>
 <button class="tts-btn" onclick="restartChunked('read')">↺ Nghe lại từ đầu</button>
 <button class="tts-btn" onclick="playChunked('read', 0.6)">🐢 Nghe chậm</button>
-<button class="btn-sm" onclick="document.getElementById('read-help').classList.toggle('show')">Ẩn/Hiện Dịch nghĩa</button>
-<button class="btn-sm" onclick="document.querySelector('.reading-zh').classList.toggle('hide-ruby')">🔤 Ẩn/Hiện Pinyin trên chữ</button>
 </div>
 <div class="reading-help" id="read-help">
 <div class="read-para-trans"><p>Tôi tên là Lưu Lệ, năm nay ba mươi bốn tuổi. Chồng tôi là Vương Cường, ba mươi sáu tuổi, chúng tôi kết hôn mười năm rồi. Tiểu Vũ tám tuổi, sinh ra ở Bắc Kinh, cũng lớn lên ở Bắc Kinh. Con bé rất thông minh, rất nhiệt tình, biết chăm sóc bà. Bà sáu mươi tám tuổi, là người già trong nhà. Ngoài bà ra, ba người chúng tôi đều bảy giờ dậy, bà sáu giờ dậy.</p></div>
@@ -1370,6 +1375,27 @@ function toggleQTrans(btn) {
   if (!tr) return;
   tr.hidden = !tr.hidden;
   btn.classList.toggle('on', !tr.hidden);
+}
+function togglePassagePinyin(btn) {
+  var box = btn.closest('.reading-box');
+  if (!box) return;
+  var zh = box.querySelector('.reading-zh');
+  if (!zh) return;
+  zh.classList.toggle('hide-ruby');
+  btn.classList.toggle('on', !zh.classList.contains('hide-ruby'));
+}
+function togglePassageTrans(btn) {
+  var box = btn.closest('.reading-box');
+  if (!box) return;
+  var tr = box.querySelector('.reading-help, .passage-trans');
+  if (!tr) return;
+  if (tr.classList.contains('reading-help')) {
+    tr.classList.toggle('show');
+    btn.classList.toggle('on', tr.classList.contains('show'));
+  } else {
+    tr.hidden = !tr.hidden;
+    btn.classList.toggle('on', !tr.hidden);
+  }
 }
 document.querySelectorAll('.q-item input[type="text"]').forEach(attachPinyinIME);
 

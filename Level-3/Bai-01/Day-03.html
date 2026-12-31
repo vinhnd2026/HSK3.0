@@ -245,6 +245,13 @@ img, svg { max-width: 100%; }
 textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;font-family:inherit}
 .sample{display:none;margin-top:8px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:8px 12px;font-size:15px}
 .q-item input[type=text]{padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:15px}
+
+/* --- Đoạn đọc: chip Pinyin/Dịch gọn, mặc định ẩn cả hai --- */
+.passage-chips{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}
+.reading-zh.hide-ruby .read-para-text{line-height:1.8}
+.read-para-text ruby rt{font-size:.52em;color:#2563eb;font-weight:400}
+.passage-trans{margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1}
+.passage-trans[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -646,7 +653,7 @@ textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;
 <div class="reading-box">
 <div class="reading-zh hide-ruby">
 <section class="read-para">
-<div class="read-para-head"><button class="tts-btn" onclick="playChunked('read', 0.88, 0, 1)">🔊 Nghe đoạn này</button></div>
+<div class="read-para-head"><button class="tts-btn" onclick="playChunked('read', 0.88, 0, 1)">🔊 Nghe đoạn này</button><span class="q-chips passage-chips"><button type="button" class="q-chip" onclick="togglePassagePinyin(this)">Pinyin</button><button type="button" class="q-chip" onclick="togglePassageTrans(this)">Dịch</button></span></div>
 <p class="read-para-text"><ruby>我<rt>Wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>上<rt>shàng</rt></ruby><ruby>个<rt>ge</rt></ruby><ruby>星<rt>xīng</rt></ruby><ruby>期<rt>qī</rt></ruby><ruby>才<rt>cái</rt></ruby><ruby>搬<rt>bān</rt></ruby><ruby>家<rt>jiā</rt></ruby>。<ruby>以<rt>Yǐ</rt></ruby><ruby>前<rt>qián</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby><ruby>住<rt>zhù</rt></ruby><ruby>老<rt>lǎo</rt></ruby><ruby>房<rt>fáng</rt></ruby><ruby>子<rt>zi</rt></ruby>，<ruby>屋<rt>wū</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>小<rt>xiǎo</rt></ruby>，<ruby>灯<rt>dēng</rt></ruby><ruby>很<rt>hěn</rt></ruby><ruby>差<rt>chà</rt></ruby>。<ruby>现<rt>Xiàn</rt></ruby><ruby>在<rt>zài</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>房<rt>fáng</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>大<rt>dà</rt></ruby>，<ruby>奶<rt>nǎi</rt></ruby><ruby>奶<rt>nai</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>小<rt>Xiǎo</rt></ruby><ruby>雨<rt>yǔ</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>有<rt>yǒu</rt></ruby><ruby>自<rt>zì</rt></ruby><ruby>己<rt>jǐ</rt></ruby><ruby>的<rt>de</rt></ruby><ruby>屋<rt>wū</rt></ruby><ruby>子<rt>zi</rt></ruby>。 <ruby>搬<rt>Bān</rt></ruby><ruby>家<rt>jiā</rt></ruby><ruby>那<rt>nà</rt></ruby><ruby>天<rt>tiān</rt></ruby>，<ruby>邻<rt>lín</rt></ruby><ruby>居<rt>jū</rt></ruby><ruby>张<rt>Zhāng</rt></ruby><ruby>阿<rt>ā</rt></ruby><ruby>姨<rt>yí</rt></ruby><ruby>和<rt>hé</rt></ruby><ruby>李<rt>Lǐ</rt></ruby><ruby>叔<rt>shū</rt></ruby><ruby>叔<rt>shu</rt></ruby><ruby>帮<rt>bāng</rt></ruby><ruby>助<rt>zhù</rt></ruby><ruby>我<rt>wǒ</rt></ruby><ruby>们<rt>men</rt></ruby>。<ruby>李<rt>Lǐ</rt></ruby><ruby>叔<rt>shū</rt></ruby><ruby>叔<rt>shu</rt></ruby><ruby>把<rt>bǎ</rt></ruby><ruby>沙<rt>shā</rt></ruby><ruby>发<rt>fā</rt></ruby><ruby>搬<rt>bān</rt></ruby><ruby>到<rt>dào</rt></ruby><ruby>屋<rt>wū</rt></ruby><ruby>子<rt>zi</rt></ruby><ruby>里<rt>li</rt></ruby>。</p>
 </section>
 </div>
@@ -654,8 +661,6 @@ textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;
 <button class="tts-btn dlg-play-btn" id="chunk-play-read" onclick="toggleChunkPlay('read')" title="Nghe / Tạm dừng">▶️</button>
 <button class="tts-btn" onclick="restartChunked('read')">↺ Nghe lại từ đầu</button>
 <button class="tts-btn" onclick="playChunked('read', 0.6)">🐢 Nghe chậm</button>
-<button class="btn-sm" onclick="document.getElementById('read-help').classList.toggle('show')">Ẩn/Hiện Dịch nghĩa</button>
-<button class="btn-sm" onclick="document.querySelector('.reading-zh').classList.toggle('hide-ruby')">🔤 Ẩn/Hiện Pinyin trên chữ</button>
 </div>
 <div class="reading-help" id="read-help">
 <div class="read-para-trans"><p>Tuần trước chúng tôi mới chuyển nhà. Trước đây chúng tôi ở nhà cũ, phòng nhỏ, đèn rất kém. Nhà bây giờ lớn, bà và Tiểu Vũ đều có phòng riêng. Hôm chuyển nhà, hàng xóm là dì Trương và chú Lý giúp chúng tôi. Chú Lý khiêng ghế sofa vào phòng.</p></div>
@@ -1263,6 +1268,27 @@ function toggleQTrans(btn) {
   if (!tr) return;
   tr.hidden = !tr.hidden;
   btn.classList.toggle('on', !tr.hidden);
+}
+function togglePassagePinyin(btn) {
+  var box = btn.closest('.reading-box');
+  if (!box) return;
+  var zh = box.querySelector('.reading-zh');
+  if (!zh) return;
+  zh.classList.toggle('hide-ruby');
+  btn.classList.toggle('on', !zh.classList.contains('hide-ruby'));
+}
+function togglePassageTrans(btn) {
+  var box = btn.closest('.reading-box');
+  if (!box) return;
+  var tr = box.querySelector('.reading-help, .passage-trans');
+  if (!tr) return;
+  if (tr.classList.contains('reading-help')) {
+    tr.classList.toggle('show');
+    btn.classList.toggle('on', tr.classList.contains('show'));
+  } else {
+    tr.hidden = !tr.hidden;
+    btn.classList.toggle('on', !tr.hidden);
+  }
 }
 document.querySelectorAll('.q-item input[type="text"]').forEach(attachPinyinIME);
 
