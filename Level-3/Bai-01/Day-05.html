@@ -1179,7 +1179,7 @@ function attachPinyinIME(inp) {
 // ====== Hanzi Writer: Xem nét + Tập viết ======
 var writers = {}, modeByBox = {}, loopTimers = {};
 var BOXES = [{"box": "stroke-d5w0c0", "char": "打"}, {"box": "stroke-d5w0c1", "char": "算"}, {"box": "stroke-d5w1c0", "char": "聊"}, {"box": "stroke-d5w2c0", "char": "接"}, {"box": "stroke-d5w3c0", "char": "来"}, {"box": "stroke-d5w3c1", "char": "自"}, {"box": "stroke-d5w4c0", "char": "姐"}, {"box": "stroke-d5w4c1", "char": "妹"}, {"box": "stroke-d5w5c0", "char": "分"}, {"box": "stroke-d5w5c1", "char": "开"}, {"box": "stroke-d5w6c0", "char": "号"}, {"box": "stroke-d5w6c1", "char": "码"}, {"box": "stroke-d5w7c0", "char": "客"}, {"box": "stroke-d5w7c1", "char": "人"}, {"box": "stroke-d5w8c0", "char": "关"}];
-var MISSING_CHARS = ["分", "号", "封", "懂", "才", "接", "搬", "沙", "灯", "码", "算", "被", "起", "除"];
+var MISSING_CHARS = [];
 BOXES.forEach(function (b) {
   modeByBox[b.box] = 'anim';
   if (MISSING_CHARS.indexOf(b.char) >= 0 || typeof HanziWriter === 'undefined') {

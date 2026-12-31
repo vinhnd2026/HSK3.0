@@ -1199,7 +1199,7 @@ function attachPinyinIME(inp) {
 // ====== Hanzi Writer: Xem nét + Tập viết ======
 var writers = {}, modeByBox = {}, loopTimers = {};
 var BOXES = [{"box": "stroke-d1w0c0", "char": "欢"}, {"box": "stroke-d1w0c1", "char": "迎"}, {"box": "stroke-d1w1c0", "char": "不"}, {"box": "stroke-d1w1c1", "char": "见"}, {"box": "stroke-d1w2c0", "char": "做"}, {"box": "stroke-d1w2c1", "char": "客"}, {"box": "stroke-d1w3c0", "char": "见"}, {"box": "stroke-d1w3c1", "char": "面"}, {"box": "stroke-d1w4c0", "char": "站"}, {"box": "stroke-d1w5c0", "char": "沙"}, {"box": "stroke-d1w5c1", "char": "发"}, {"box": "stroke-d1w6c0", "char": "房"}, {"box": "stroke-d1w6c1", "char": "子"}, {"box": "stroke-d1w7c0", "char": "屋"}, {"box": "stroke-d1w7c1", "char": "子"}, {"box": "stroke-d1w8c0", "char": "搬"}, {"box": "stroke-d1w9c0", "char": "搬"}, {"box": "stroke-d1w9c1", "char": "家"}, {"box": "stroke-d1w10c0", "char": "子"}, {"box": "stroke-d1w11c0", "char": "爱"}, {"box": "stroke-d1w11c1", "char": "人"}];
-var MISSING_CHARS = ["分", "号", "封", "懂", "才", "接", "搬", "沙", "灯", "码", "算", "被", "起", "除"];
+var MISSING_CHARS = [];
 BOXES.forEach(function (b) {
   modeByBox[b.box] = 'anim';
   if (MISSING_CHARS.indexOf(b.char) >= 0 || typeof HanziWriter === 'undefined') {

@@ -1059,7 +1059,7 @@ function attachPinyinIME(inp) {
 // ====== Hanzi Writer: Xem nét + Tập viết ======
 var writers = {}, modeByBox = {}, loopTimers = {};
 var BOXES = [{"box": "stroke-d4w0c0", "char": "才"}, {"box": "stroke-d4w1c0", "char": "得"}, {"box": "stroke-d4w2c0", "char": "关"}, {"box": "stroke-d4w2c1", "char": "机"}, {"box": "stroke-d4w3c0", "char": "开"}, {"box": "stroke-d4w3c1", "char": "机"}, {"box": "stroke-d4w4c0", "char": "还"}, {"box": "stroke-d4w5c0", "char": "得"}, {"box": "stroke-d4w6c0", "char": "发"}, {"box": "stroke-d4w7c0", "char": "封"}];
-var MISSING_CHARS = ["分", "号", "封", "懂", "才", "接", "搬", "沙", "灯", "码", "算", "被", "起", "除"];
+var MISSING_CHARS = [];
 BOXES.forEach(function (b) {
   modeByBox[b.box] = 'anim';
   if (MISSING_CHARS.indexOf(b.char) >= 0 || typeof HanziWriter === 'undefined') {
